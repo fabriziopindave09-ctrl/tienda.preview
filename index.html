@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="dark">
+<head>
+<meta charset="UTF-8">
+<script>if(/[?&]tienda(=|&|$)/.test(location.search))document.documentElement.classList.add('pub')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiendas virtuales | Preview</title>
+<meta name="description" content="Tu tienda de ropa online: catálogo con talles, carrito y pedido por WhatsApp. Probá colores, tipografía y fondo en la preview.">
+<meta name="theme-color" content="#0f0f10">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Tiendas virtuales">
+<meta property="og:title" content="Tiendas virtuales | Tu ropa, a un link de distancia">
+<meta property="og:description" content="Catálogo con talles, carrito y pedido por WhatsApp. Mirá la preview y personalizala.">
+<meta property="og:url" content="https://fabriziopindave09-ctrl.github.io/tiendas.preview/">
+<meta property="og:image" content="https://fabriziopindave09-ctrl.github.io/tiendas.preview/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Cpath d='M22 12 8 22l7 9 6-4v27h22V27l6 4 7-9-14-10q-10 8-20 0z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><span class="bm"><i class="fas fa-shirt"></i></span>Tiendas virtuales</a>
+  <a class="btn pri sm" href="#pedido">Pedí tu tienda</a>
+  <button class="btn sm ic" id="modeBtn" aria-label="Modo claro/oscuro"><i class="fas fa-circle-half-stroke"></i></button>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Preview · v1</p>
+    <h1>Tu ropa, en una tienda<br>que se vende sola.</h1>
+    <p class="lead">Catálogo con talles, carrito y pedido directo a tu WhatsApp. Sin comisiones, sin app, con tu color y tu estilo. Probala acá mismo: cambiá todo y mirá el celular.</p>
+  </section>
+
+  <section class="stage">
+    <aside class="panel" id="panel">
+      <h2>Personalizá</h2>
+      <div class="grp"><span class="lb">Rubro de ejemplo</span><div class="seg" id="presets"></div></div>
+      <div class="grp"><span class="lb">Nombre de tu marca</span><input id="inName" maxlength="22" placeholder="Nombre de tu marca"></div>
+      <div class="grp"><span class="lb">Color</span><div class="sw" id="colors"></div></div>
+      <div class="grp"><span class="lb">Tipografía</span><div class="chips" id="fonts"></div></div>
+      <div class="grp"><span class="lb">Fondo</span><div class="chips" id="bgs"></div></div>
+      <div class="grp"><span class="lb">Tarjetas</span><div class="seg" id="lays"></div></div>
+      <button class="btn sm" id="shareBtn"><i class="fas fa-link"></i> Copiar link de la tienda</button>
+    </aside>
+
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="scroller" id="scroller">
+          <div class="store" id="store" data-bg="none" data-lay="0">
+            <div class="fxl"></div>
+            <header class="sh"><b class="logo" id="stName"></b><button class="cartbtn" id="cartBtn" aria-label="Carrito"><i class="fas fa-bag-shopping"></i><em id="cartN" hidden>0</em></button></header>
+            <div class="hero"><small id="stTag"></small><h3 id="stHero"></h3><button class="btn pri sm" id="heroBtn">Ver colección</button></div>
+            <div class="cats" id="cats"></div>
+            <div class="grid" id="grid"></div>
+            <footer class="sf"><p><i class="fas fa-truck-fast"></i> Envíos a todo el país</p><p><i class="fab fa-whatsapp"></i> Pedí por WhatsApp</p><p><i class="fas fa-rotate"></i> Seña del 50%</p></footer>
+          </div>
+        </div>
+        <div class="sheet" id="detail" hidden></div>
+        <div class="sheet" id="cart" hidden></div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feats">
+    <article><i class="fas fa-ruler-combined"></i><h3>Talles y stock claro</h3><p>Cada prenda con su selector de talle, sin preguntas repetidas por mensaje.</p></article>
+    <article><i class="fab fa-whatsapp"></i><h3>Pedido a tu WhatsApp</h3><p>El carrito arma el mensaje con prendas, talles y total. Vos solo confirmás.</p></article>
+    <article><i class="fas fa-palette"></i><h3>Tu estilo, no una plantilla</h3><p>Color, tipografía, fondo y diseño de tarjetas a medida de tu marca.</p></article>
+    <article><i class="fas fa-bolt"></i><h3>Rápida y gratis de alojar</h3><p>HTML puro en GitHub Pages: carga al instante y no pagás servidor.</p></article>
+  </section>
+
+  <section class="plans">
+    <article><h3>Básica</h3><p class="pr">$90.000<small> ARS / mes</small></p><ul><li>Catálogo hasta 30 prendas</li><li>Carrito y pedido por WhatsApp</li><li>Colores y tipografía de tu marca</li></ul></article>
+    <article class="hot"><span class="tagp">Más elegida</span><h3>Completa</h3><p class="pr">$140.000<small> ARS / mes</small></p><ul><li>Catálogo ilimitado</li><li>Fondos animados y diseños de tarjetas</li><li>Formulario de pedido a medida (Web3Forms)</li><li>Actualización mensual de prendas</li></ul></article>
+  </section>
+
+  <section class="req" id="pedido">
+    <h2>Pedí tu tienda</h2>
+    <p class="lead sm">Contame de tu marca y te armo la preview con tu ropa.</p>
+    <form id="reqForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="aa8e4996-36d3-4751-a5bb-fb9b7e591ca2">
+      <input type="hidden" name="subject" value="Nuevo pedido de tienda virtual">
+      <input type="hidden" name="from_name" value="Tiendas virtuales · Preview">
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Tu nombre<input name="nombre" required></label>
+      <label>Nombre de tu marca<input name="marca" required></label>
+      <label>WhatsApp o email<input name="contacto" required></label>
+      <label>Plan<select name="plan"><option>Básica</option><option>Completa</option></select></label>
+      <label class="full">¿Qué vendés?<textarea name="mensaje" rows="3" placeholder="Remeras, buzos, ropa de mujer..."></textarea></label>
+      <button class="btn pri" id="reqBtn" type="submit"><span>Enviar pedido</span></button>
+      <a class="btn" id="waBtn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Escribir por WhatsApp</a>
+      <p class="rmsg" id="reqMsg" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer class="pf">Tiendas virtuales · Preview v1 · Hecho en Bahía Blanca</footer>
+
+<script src="data.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>

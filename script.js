@@ -1,0 +1,140 @@
+/* Preview de tienda virtual · estado, tienda, carrito y pedido. JS puro, sin build. */
+(function(){
+'use strict';
+const WA='5492914499050',PUB=document.documentElement.classList.contains('pub');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+const cl=(v,mx,d)=>Number.isInteger(v)&&v>=0&&v<=mx?v:d;
+const DEF=()=>({p:0,c:PRESETS[0].c,t:PRESETS[0].t,b:PRESETS[0].b,l:0,m:'dark',n:''});
+let S=DEF(),cart=[],cat='todas',cur=null;
+
+// ---- estado (localStorage + link compartible ?tienda=1&p=..)
+const K=['p','c','t','b','l'];
+function load(){
+  const u=new URLSearchParams(location.search);
+  if(u.has('tienda')){K.forEach(k=>{if(u.has(k))S[k]=+u.get(k)});if(u.has('m'))S.m=u.get('m');if(u.has('n'))S.n=u.get('n').slice(0,22)}
+  else try{Object.assign(S,JSON.parse(localStorage.getItem('tp-state')||'{}'))}catch(e){}
+  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,2,0);
+  if(S.m!=='light')S.m='dark';
+}
+const save=()=>{if(!PUB)try{localStorage.setItem('tp-state',JSON.stringify(S))}catch(e){}};
+const lum=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+
+// ---- prendas en SVG
+const P={tee:'M30 14 10 28l10 12 8-5v51h44V35l8 5 10-12L70 14Q50 28 30 14Z',
+ hoodie:'M32 18 8 46l10 10 10-8v40h44V48l10 8 10-10L68 18Q50 30 32 18Z',
+ jacket:'M32 16 8 46l10 10 10-8v40h44V48l10 8 10-10L68 16 50 24Z',
+ cap:'M16 64Q16 30 50 30t34 34Z',pants:'M30 10h40l5 82H55L50 42l-5 50H25Z',
+ dress:'M40 8l6 14h8l6-14 8 22-9 16 16 46H26l16-46-9-16Z'};
+function garment(type,col,big){
+  const dk=lum(col)>.5?'rgba(0,0,0,.18)':'rgba(255,255,255,.18)';
+  let x=`<path d="${P[type]}" fill="${col}"/>`;
+  if(type==='hoodie')x+=`<path d="M36 16Q50 2 64 16Q50 32 36 16Z" fill="${dk}"/><rect x="38" y="68" width="24" height="14" rx="4" fill="${dk}"/>`;
+  if(type==='jacket')x+=`<path d="M50 24v68" stroke="${dk}" stroke-width="2"/>`;
+  if(type==='cap')x+=`<path d="M58 62Q92 58 96 70Q76 72 54 68Z" fill="${dk}"/>`;
+  if(type==='tee')x+=`<path d="M38 18Q50 30 62 18" stroke="${dk}" stroke-width="3" fill="none"/>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" class="${big?'gb':''}">${x}</svg>`;
+}
+const items=()=>PRESETS[S.p].items.map((a,i)=>({id:i,n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5]}));
+
+// ---- aplicar tema
+function apply(){
+  const r=document.documentElement,T=THEMES[S.c],F=FONTS[S.t];
+  r.dataset.mode=S.m;
+  r.style.setProperty('--st',T.hex);r.style.setProperty('--on',lum(T.hex)>.38?'#111':'#fff');
+  r.style.setProperty('--hf',F.h);r.style.setProperty('--bf',F.b);r.style.setProperty('--hls',F.ls||'0');
+  r.style.setProperty('--hs',F.i?'italic':'normal');
+  const st=$('#store');st.dataset.bg=BGS[S.b].k;st.dataset.lay=S.l;
+  const p=PRESETS[S.p];
+  $('#stName').textContent=S.n||p.brand;$('#stTag').textContent=p.tag;$('#stHero').textContent=p.hero;
+  $('#inName').placeholder=p.brand;
+  $$('#presets button').forEach((b,i)=>b.classList.toggle('on',i===S.p));
+  $$('#colors button').forEach((b,i)=>b.classList.toggle('on',i===S.c));
+  $$('#fonts button').forEach((b,i)=>b.classList.toggle('on',i===S.t));
+  $$('#bgs button').forEach((b,i)=>b.classList.toggle('on',i===S.b));
+  $$('#lays button').forEach((b,i)=>b.classList.toggle('on',i===S.l));
+  save();
+}
+function renderCats(){
+  const cs=['todas',...new Set(items().map(i=>i.cat))];
+  if(!cs.includes(cat))cat='todas';
+  $('#cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-cat="${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('');
+}
+function renderGrid(){
+  $('#grid').innerHTML=items().filter(i=>cat==='todas'||i.cat===cat).map(i=>`<article class="card" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.n}"><div class="ph">${garment(i.type,i.col)}${i.tag?`<span class="bd">${i.tag}</span>`:''}</div><div class="ci"><h4>${i.n}</h4><b>${fmt(i.pr)}</b></div></article>`).join('');
+}
+function renderAll(){renderCats();renderGrid();apply()}
+
+// ---- hojas (detalle y carrito)
+const open=id=>{const s=$(id);s.hidden=false;requestAnimationFrame(()=>s.classList.add('in'))};
+const close=id=>{const s=$(id);s.classList.remove('in');setTimeout(()=>s.hidden=true,220)};
+function showDetail(id){
+  const i=items()[id];cur={id,size:null};
+  $('#detail').innerHTML=`<button class="x" data-close="#detail" aria-label="Cerrar"><i class="fas fa-xmark"></i></button><div class="dph">${garment(i.type,i.col,1)}</div><div class="db"><h3>${i.n}</h3><b class="pp">${fmt(i.pr)}</b><p class="mut">Algodón premium · Hecha a pedido en Bahía Blanca.</p><span class="lb">Talle</span><div class="sz">${SIZES.map(s=>`<button data-sz="${s}">${s}</button>`).join('')}</div><button class="btn pri full" id="addBtn">Agregar al carrito</button></div>`;
+  open('#detail');
+}
+const total=()=>cart.reduce((a,c)=>a+c.pr*c.q,0);
+function renderCart(){
+  const n=cart.reduce((a,c)=>a+c.q,0),b=$('#cartN');b.hidden=!n;b.textContent=n;
+  const L=cart.length?cart.map((c,k)=>`<div class="li"><div class="lt">${garment(c.type,c.col)}</div><div><h4>${c.n}</h4><small>Talle ${c.size} · ${fmt(c.pr)}</small></div><div class="qt"><button data-q="${k}" data-d="-1">−</button><span>${c.q}</span><button data-q="${k}" data-d="1">+</button></div></div>`).join(''):'<p class="empty"><i class="fas fa-bag-shopping"></i>Tu carrito está vacío</p>';
+  $('#cart').innerHTML=`<button class="x" data-close="#cart" aria-label="Cerrar"><i class="fas fa-xmark"></i></button><h3 class="ct">Tu carrito</h3><div class="ll">${L}</div>${cart.length?`<div class="cf"><p><span>Total</span><b>${fmt(total())}</b></p><p class="mut"><span>Seña 50% para reservar</span><span>${fmt(Math.round(total()/2))}</span></p><button class="btn pri full" id="buyBtn"><i class="fab fa-whatsapp"></i> Pedir por WhatsApp</button></div>`:''}`;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('in');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('in'),1800)}
+
+// ---- panel
+function build(){
+  $('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-p="${i}">${p.n}</button>`).join('');
+  $('#colors').innerHTML=THEMES.map((t,i)=>`<button data-c="${i}" style="--sw:${t.hex}" aria-label="${t.n}" title="${t.n}"></button>`).join('');
+  $('#fonts').innerHTML=FONTS.map((f,i)=>`<button data-t="${i}" style="font-family:${f.h}">${f.n}</button>`).join('');
+  $('#bgs').innerHTML=BGS.map((b,i)=>`<button data-b="${i}">${b.n}</button>`).join('');
+  $('#lays').innerHTML=LAYS.map((l,i)=>`<button data-l="${i}">${l}</button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,.card');if(!t)return;const d=t.dataset;
+  if(d.p!==undefined){S.p=+d.p;const p=PRESETS[S.p];S.c=p.c;S.t=p.t;S.b=p.b;S.n='';$('#inName').value='';cat='todas';cart=[];renderCart();renderAll()}
+  else if(d.c!==undefined){S.c=+d.c;apply()}
+  else if(d.t!==undefined){S.t=+d.t;apply()}
+  else if(d.b!==undefined){S.b=+d.b;apply()}
+  else if(d.l!==undefined){S.l=+d.l;apply()}
+  else if(d.cat){cat=d.cat;renderCats();renderGrid()}
+  else if(t.classList.contains('card'))showDetail(+d.id);
+  else if(d.sz){cur.size=d.sz;$$('.sz button').forEach(b=>b.classList.toggle('on',b===t))}
+  else if(t.id==='addBtn'){
+    if(!cur.size){const s=$('.sz');s.classList.add('shake');setTimeout(()=>s.classList.remove('shake'),400);toast('Elegí un talle');return}
+    const i=items()[cur.id],f=cart.find(c=>c.id===cur.id&&c.size===cur.size);
+    f?f.q++:cart.push({...i,size:cur.size,q:1});renderCart();close('#detail');toast('Agregado al carrito')}
+  else if(d.close)close(d.close);
+  else if(t.id==='cartBtn'){renderCart();open('#cart')}
+  else if(d.q!==undefined){const c=cart[+d.q];c.q+=+d.d;if(c.q<1)cart.splice(+d.q,1);renderCart()}
+  else if(t.id==='buyBtn'){
+    const m='Hola! Quiero hacer este pedido en '+(S.n||PRESETS[S.p].brand)+':\n'+cart.map(c=>`• ${c.n} (talle ${c.size}) x${c.q} — ${fmt(c.pr*c.q)}`).join('\n')+`\nTotal: ${fmt(total())}`;
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')}
+  else if(t.id==='heroBtn')$('#cats').scrollIntoView({behavior:'smooth',block:'start'});
+  else if(t.id==='modeBtn'){S.m=S.m==='dark'?'light':'dark';apply()}
+  else if(t.id==='shareBtn'){
+    const u=new URLSearchParams({tienda:1,...Object.fromEntries(K.map(k=>[k,S[k]])),m:S.m});if(S.n)u.set('n',S.n);
+    const url=location.origin+location.pathname+'?'+u;
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copiado')).catch(()=>prompt('Copiá el link:',url))}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))e.target.click();if(e.key==='Escape'){close('#detail');close('#cart')}});
+$('#inName').addEventListener('input',e=>{S.n=e.target.value;apply()});
+
+// ---- fondo "Foco": halo que sigue al cursor (variables --mx/--my)
+const st=$('#store');
+st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--mx',(e.clientX-r.left)+'px');st.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+// ---- pedido: Web3Forms sin recargar
+const f=$('#reqForm'),btn=$('#reqBtn'),msg=$('#reqMsg'),wa=$('#waBtn');
+wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero mi tienda virtual.');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();if(f.botcheck.checked)return;
+  const l=btn.querySelector('span');btn.disabled=true;l.textContent='Enviando…';msg.className='rmsg';msg.textContent='';
+  try{
+    const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const d=await r.json();if(!d.success)throw 0;f.reset();msg.className='rmsg ok';msg.textContent='¡Listo! Te escribo pronto.';
+  }catch(_){msg.className='rmsg ko';msg.textContent='No se pudo enviar. Probá por WhatsApp.'}
+  btn.disabled=false;l.textContent='Enviar pedido';
+});
+
+load();build();$('#inName').value=S.n;renderCart();renderAll();
+})();
