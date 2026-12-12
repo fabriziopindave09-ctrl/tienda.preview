@@ -27,17 +27,25 @@ const FONTS=[
  {n:'Oeste',h:"'Rye',serif",b:"'DM Sans',sans-serif"},
  {n:'Neón',h:"'Monoton',sans-serif",b:"'DM Sans',sans-serif"},
  {n:'Glitch',h:"'Rubik Glitch',sans-serif",b:"'DM Sans',sans-serif"},
- {n:'Diario',h:"'Old Standard TT',serif",b:"'DM Sans',sans-serif",i:1}
+ {n:'Diario',h:"'Old Standard TT',serif",b:"'DM Sans',sans-serif",i:1},
+ {n:'Retro',h:"'Lobster',cursive",b:"'DM Sans',sans-serif"},
+ {n:'Disco',h:"'Righteous',sans-serif",b:"'DM Sans',sans-serif"},
+ {n:'Cartel',h:"'Bungee',sans-serif",b:"'DM Sans',sans-serif"},
+ {n:'Playera',h:"'Pacifico',cursive",b:"'DM Sans',sans-serif"},
+ {n:'Futura',h:"'Orbitron',sans-serif",b:"'DM Sans',sans-serif"},
+ {n:'Alta costura',h:"'Italiana',serif",b:"'DM Sans',sans-serif"}
 ];
-const BGS=[{n:'Liso',k:'none'},{n:'Cuadrícula',k:'grid'},{n:'Puntos',k:'dots'},{n:'Diagonales',k:'stripes'},{n:'Concreto',k:'concrete'},{n:'Logo repetido',k:'pat'},{n:'Aurora',k:'aurora'},{n:'Foco',k:'foco'},{n:'Hilos',k:'rain'},{n:'Trazos',k:'draw'},{n:'Papel viejo',k:'paper'},{n:'Semitono',k:'halftone'},{n:'VHS',k:'vhs'},{n:'Película',k:'film'},{n:'Damasco',k:'damask'},{n:'Estrellas',k:'stars'},{n:'Olas',k:'waves'},{n:'Tu imagen',k:'img'}];
-const STYS=['Fanzine','Archivo vintage'];
-const ANIMS=['Quieta','Máquina','Neón','Glitch','Tinta','Ola'];
-const BOXES=['Clásica','Plana','Sin caja','Vidrio','Suave','Galería','Neón','Ticket'];
+const BGS=[{n:'Liso',k:'none'},{n:'Cuadrícula',k:'grid'},{n:'Puntos',k:'dots'},{n:'Diagonales',k:'stripes'},{n:'Concreto',k:'concrete'},{n:'Logo repetido',k:'pat'},{n:'Aurora',k:'aurora'},{n:'Foco',k:'foco'},{n:'Hilos',k:'rain'},{n:'Trazos',k:'draw'},{n:'Papel viejo',k:'paper'},{n:'Semitono',k:'halftone'},{n:'VHS',k:'vhs'},{n:'Película',k:'film'},{n:'Damasco',k:'damask'},{n:'Estrellas',k:'stars'},{n:'Olas',k:'waves'},{n:'Tu imagen',k:'img'},{n:'Degradé vivo',k:'mesh'},{n:'Damero',k:'check'},{n:'Plano técnico',k:'blue'},{n:'Rayos',k:'sun'},{n:'Burbujas',k:'bokeh'},{n:'Escáner',k:'scan'}];
+const STYS=['Fanzine','Archivo vintage','Minimal','Brutalista','Y2K','Lujo','Pastel','Terminal','Kraft'];
+// por estética: [id, modo, color, letra, [fondo, tarjetas, texto, acento]]
+const STYD=[['fanzine'],['archivo'],['minimal','light',11,2,['#ffffff','#ffffff','#111111','#111111']],['bruta','light',2,7,['#f4ff3a','#ffffff','#000000','#000000']],['y2k','light',9,20,['#dfe6ff','#f6f0ff','#2b1a66','#d628c8']],['lujo','dark',2,3,['#0b0a08','#15130f','#efe6cf','#c9a54c']],['pastel','light',9,23,['#ffeef4','#ffffff','#4a3347','#e86a9b']],['terminal','dark',4,11,['#020a04','#06130a','#8dffa8','#2bff6a']],['kraft','light',10,12,['#c9a57a','#e2c9a3','#2c1c0e','#7a2e12']]];
+const ANIMS=['Quieta','Máquina','Neón','Glitch','Tinta','Ola','Latido','Arcoíris','Flotar','Sombra 3D'];
+const BOXES=['Clásica','Plana','Sin caja','Vidrio','Suave','Galería','Neón','Ticket','Holográfica','Borde vivo','Recorte','Arco','Relieve'];
 const PTAGS=['Flecha','Píldora','Sello','Punteado','Círculo','Cinta','Grande'];
-const PBGS=['Rayas','Sin fondo','Color liso','Degradé','Foco','Círculo','Papel','Cuadrícula'];
+const PBGS=['Rayas','Sin fondo','Color liso','Degradé','Foco','Círculo','Papel','Cuadrícula','Atardecer','Aurora','Mármol','Damero','Rayos'];
 const PALS=[{n:'Crema y tinta',st:'#b4532a',bg:'#e9dfc9',card:'#f3ecdb',tx:'#2a2117'},{n:'Noche roja',st:'#e11d48',bg:'#0e0d0c',card:'#1a1817',tx:'#f2eee8'},{n:'Bosque',st:'#d9c37a',bg:'#13241b',card:'#1b3226',tx:'#eef2e6'},{n:'Marino y hueso',st:'#e8d9b0',bg:'#0f1b33',card:'#16264a',tx:'#f4efe2'},{n:'Rosa y negro',st:'#ff5fa2',bg:'#121012',card:'#1d181c',tx:'#ffe9f2'},{n:'Mostaza',st:'#15120f',bg:'#e3b53b',card:'#f0c95a',tx:'#15120f'},{n:'Blanco y negro',st:'#111111',bg:'#f5f5f2',card:'#ffffff',tx:'#111111'},{n:'Hielo',st:'#2b8fd9',bg:'#e6eef5',card:'#f6fafd',tx:'#0e2236'}];
 const TXC=['#15120f','#f2eee8','#2a2117','#eadfc8','#e11d48','#1d4ed8','#16a05a','#ffffff'];
-const LAYS=['Clásica','Mosaico','Lista','Polaroid'];
+const LAYS=['Clásica','Mosaico','Lista','Polaroid','Portada','Carrusel'];
 const SIZES=['XS','S','M','L','XL'];
 const SZ={calzado:['38','39','40','41','42','43'],accesorios:['Único']};
 const DESC={remeras:'Algodón de buen gramaje · Stock por talle.',buzos:'Abrigada y de calce amplio · Stock por talle.',pantalones:'Calce amplio · Consultá largo por WhatsApp.',calzado:'Cuero y suela firme · Elegí tu número.',accesorios:'Pieza única · Se entrega en bolsa de tela.',vestidos:'Tela fluida · Stock por talle.',tops:'Tela suave · Stock por talle.',abrigos:'Liviano y versátil · Stock por talle.'};
@@ -73,3 +81,5 @@ const PRESETS=[
  {id:'deporte',n:'Deportiva',brand:'ARENA ACTIVE',tag:'Entrená a tu ritmo',hero:'Hecha para moverte.',c:5,t:4,b:5,
   items:[['Remera Dry-Fit','remeras','tee','#0d9aa8',27000,'Nuevo'],['Buzo Training','buzos','hoodie','#1f2a44',55000],['Campera Rompeviento','abrigos','jacket','#2b8fd9',79000,'Top'],['Calza Running','pantalones','pants','#15151a',42000],['Short Pro','pantalones','pants','#4f46e5',31000],['Gorra Runner','accesorios','cap','#e5e7eb',15000]]}
 ];
+const FILTS=[['Original',''],['Sepia','sepia(.55)'],['Blanco y negro','grayscale(1) contrast(1.1)'],['Vívido','saturate(1.6) contrast(1.08)'],['Cálido','sepia(.2) saturate(1.3) hue-rotate(-8deg)'],['Frío','saturate(.9) hue-rotate(14deg) brightness(1.05)'],['Desteñido','contrast(.85) brightness(1.12) saturate(.7)']];
+const GRAINS=['Sin grano','Suave','Fuerte'];
