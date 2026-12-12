@@ -14,7 +14,7 @@ function load(){
   const u=new URLSearchParams(location.search);
   if(u.has('tienda')){K.forEach(k=>{if(u.has(k))S[k]=+u.get(k)});if(u.has('m'))S.m=u.get('m');if(u.has('n'))S.n=u.get('n').slice(0,22)}
   else try{Object.assign(S,JSON.parse(localStorage.getItem('tp-state')||'{}'))}catch(e){}
-  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,2,0);
+  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,3,0);
   if(S.m!=='light')S.m='dark';
 }
 const save=()=>{if(!PUB)try{localStorage.setItem('tp-state',JSON.stringify(S))}catch(e){}};
@@ -27,12 +27,15 @@ const P={tee:'M30 14 10 28l10 12 8-5v51h44V35l8 5 10-12L70 14Q50 28 30 14Z',
  cap:'M16 64Q16 30 50 30t34 34Z',pants:'M30 10h40l5 82H55L50 42l-5 50H25Z',
  dress:'M40 8l6 14h8l6-14 8 22-9 16 16 46H26l16-46-9-16Z'};
 function garment(type,col,big){
+  const lg=(S.n||PRESETS[S.p].brand).replace(/[^A-Za-z0-9ÁÉÍÓÚÑ ]/g,'').trim().slice(0,3).toUpperCase();
   const dk=lum(col)>.5?'rgba(0,0,0,.18)':'rgba(255,255,255,.18)';
   let x=`<path d="${P[type]}" fill="${col}"/>`;
   if(type==='hoodie')x+=`<path d="M36 16Q50 2 64 16Q50 32 36 16Z" fill="${dk}"/><rect x="38" y="68" width="24" height="14" rx="4" fill="${dk}"/>`;
   if(type==='jacket')x+=`<path d="M50 24v68" stroke="${dk}" stroke-width="2"/>`;
   if(type==='cap')x+=`<path d="M58 62Q92 58 96 70Q76 72 54 68Z" fill="${dk}"/>`;
   if(type==='tee')x+=`<path d="M38 18Q50 30 62 18" stroke="${dk}" stroke-width="3" fill="none"/>`;
+  if(type==='tee'||type==='hoodie'||type==='jacket')x+=`<text x="50" y="${type==='tee'?50:57}" text-anchor="middle" font-size="8" font-weight="700" font-family="Space Mono,monospace" letter-spacing="1" fill="${lum(col)>.5?'#111':'#fff'}" opacity=".8">${lg}</text>`;
+  if(type!=='cap')x+=`<path d="M30 30v6M70 30v6" stroke="${dk}" stroke-dasharray="2 2" fill="none"/>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true" class="${big?'gb':''}">${x}</svg>`;
 }
 const items=()=>PRESETS[S.p].items.map((a,i)=>({id:i,n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5]}));
@@ -53,15 +56,35 @@ function apply(){
   $$('#fonts button').forEach((b,i)=>b.classList.toggle('on',i===S.t));
   $$('#bgs button').forEach((b,i)=>b.classList.toggle('on',i===S.b));
   $$('#lays button').forEach((b,i)=>b.classList.toggle('on',i===S.l));
-  save();
+  extras();renderQR();save();
 }
+function extras(){
+  const p=PRESETS[S.p],nm=S.n||p.brand,k=BGS[S.b].k;
+  $('#mq').innerHTML=Array(6).fill(`<span>${nm} ✦ ${p.tag} ✦ Envíos a todo el país ✦</span>`).join('');
+  const pat=`<svg xmlns='http://www.w3.org/2000/svg' width='190' height='96'><text x='12' y='56' font-family='Arial Black,Impact,sans-serif' font-size='22' font-weight='900' fill='${THEMES[S.c].hex}' fill-opacity='.16' transform='rotate(-12 95 48)'>${nm.replace(/[<>&'"]/g,'')}</text></svg>`;
+  st.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(pat)}")`);
+  $('#imgGrp').hidden=k!=='img';
+  const i=items()[0];$('#hg').innerHTML=garment(i.type,i.col,1);
+  FX.set(k,st,THEMES[S.c].hex);
+}
+let QD=null;
+function renderQR(){
+  if(typeof QR==='undefined')return;
+  const base=($('#qrUrl').value||'').trim()||(location.protocol.startsWith('http')?location.origin+location.pathname:'https://fabriziopindave09-ctrl.github.io/tienda.preview/');
+  const q=new URLSearchParams({tienda:1,...Object.fromEntries(K.map(k=>[k,S[k]])),m:S.m});if(S.n)q.set('n',S.n);
+  const txt=base+'?'+q,qr=QR.make(txt);
+  if(!qr){QD=null;$('#qrsvg').innerHTML='';$('#qrInfo').textContent='Dirección muy larga: acortala.';return}
+  const W=qr.size+8;QD=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="#fff"/><path d="${qr.path(4)}" fill="#111"/></svg>`;
+  $('#qrsvg').innerHTML=QD;$('#qrInfo').textContent=txt.length+' caracteres en el QR';
+}
+const dl=(h,n)=>{const a=document.createElement('a');a.href=h;a.download=n;a.click()};
 function renderCats(){
   const cs=['todas',...new Set(items().map(i=>i.cat))];
   if(!cs.includes(cat))cat='todas';
   $('#cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-cat="${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('');
 }
 function renderGrid(){
-  $('#grid').innerHTML=items().filter(i=>cat==='todas'||i.cat===cat).map(i=>`<article class="card" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.n}"><div class="ph">${garment(i.type,i.col)}${i.tag?`<span class="bd">${i.tag}</span>`:''}</div><div class="ci"><h4>${i.n}</h4><b>${fmt(i.pr)}</b></div></article>`).join('');
+  $('#grid').innerHTML=items().filter(i=>cat==='todas'||i.cat===cat).map((i,k)=>`<article class="card" style="--i:${k}" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.n}"><div class="ph">${garment(i.type,i.col)}${i.tag?`<span class="bd">${i.tag}</span>`:''}</div><div class="ci"><h4>${i.n}</h4><b>${fmt(i.pr)}</b></div></article>`).join('');
 }
 function renderAll(){renderCats();renderGrid();apply()}
 
@@ -102,13 +125,15 @@ document.addEventListener('click',e=>{
   else if(t.id==='addBtn'){
     if(!cur.size){const s=$('.sz');s.classList.add('shake');setTimeout(()=>s.classList.remove('shake'),400);toast('Elegí un talle');return}
     const i=items()[cur.id],f=cart.find(c=>c.id===cur.id&&c.size===cur.size);
-    f?f.q++:cart.push({...i,size:cur.size,q:1});renderCart();close('#detail');toast('Agregado al carrito')}
+    f?f.q++:cart.push({...i,size:cur.size,q:1});renderCart();{const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}close('#detail');toast('Agregado al carrito')}
   else if(d.close)close(d.close);
   else if(t.id==='cartBtn'){renderCart();open('#cart')}
   else if(d.q!==undefined){const c=cart[+d.q];c.q+=+d.d;if(c.q<1)cart.splice(+d.q,1);renderCart()}
   else if(t.id==='buyBtn'){
     const m='Hola! Quiero hacer este pedido en '+(S.n||PRESETS[S.p].brand)+':\n'+cart.map(c=>`• ${c.n} (talle ${c.size}) x${c.q} — ${fmt(c.pr*c.q)}`).join('\n')+`\nTotal: ${fmt(total())}`;
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')}
+  else if(t.id==='qrPng'&&QD){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1000;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,1000,1000);dl(c.toDataURL('image/png'),'qr-tienda.png')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(QD)}
+  else if(t.id==='qrSvgB'&&QD)dl('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(QD),'qr-tienda.svg');
   else if(t.id==='heroBtn')$('#cats').scrollIntoView({behavior:'smooth',block:'start'});
   else if(t.id==='modeBtn'){S.m=S.m==='dark'?'light':'dark';apply()}
   else if(t.id==='shareBtn'){
@@ -118,6 +143,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))e.target.click();if(e.key==='Escape'){close('#detail');close('#cart')}});
 $('#inName').addEventListener('input',e=>{S.n=e.target.value;apply()});
+$('#qrUrl').addEventListener('input',renderQR);
+$('#bgVeil').addEventListener('input',e=>st.style.setProperty('--veil',e.target.value/100));
+$('#bgFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+  im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,1400/Math.max(w,h)),c=document.createElement('canvas');c.width=w*s;c.height=h*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    st.style.setProperty('--bgimg',`url(${c.toDataURL('image/jpeg',.8)})`);const ok=w>=800&&h>=1200,i=$('#bgInfo');i.textContent=`Tu imagen: ${w} × ${h} px — `+(ok?'buena calidad ✓':'es chica, se puede ver borrosa');i.className='hint '+(ok?'ok':'ko');URL.revokeObjectURL(u)};im.src=u});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(n=>io.observe(n));
 
 // ---- fondo "Foco": halo que sigue al cursor (variables --mx/--my)
 const st=$('#store');
