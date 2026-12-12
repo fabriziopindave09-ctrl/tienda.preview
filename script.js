@@ -42,9 +42,9 @@ function garment(type,col,big){
   if(type!=='cap')x+=`<path d="M30 30v6M70 30v6" stroke="${dk}" stroke-dasharray="2 2" fill="none"/>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true" class="${big?'gb':''}">${x}</svg>`;
 }
-const pic=(i,big)=>(i.url||i.img)?`<img src="${i.url||'img/'+i.img+'.webp'}" alt="${i.n}" data-id="${i.id}" data-big="${big?1:''}" draggable="false" loading="lazy">`:garment(i.type,i.col,big);
+const pic=(i,big)=>(i.url||i.img)?`<img src="${i.url||'img/'+i.img+'.webp'}" alt="${i.n}" referrerpolicy="no-referrer" data-id="${i.id}" data-big="${big?1:''}" draggable="false" loading="lazy">`:garment(i.type,i.col,big);
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName==='IMG'&&m.dataset.id!==undefined){const i=items()[+m.dataset.id];m.outerHTML=garment(i.type,i.col,!!m.dataset.big)}},true);
-const items=()=>[...PRESETS[S.p].items.map(a=>({n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5],img:a[6]})),...userItems].map((o,i)=>({...o,id:i}));
+const items=()=>[...PRESETS[S.p].items.map(a=>({n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5],img:/^wc:/.test(a[6]||'')?'':a[6],url:/^wc:/.test(a[6]||'')?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(a[6].slice(3))+'?width=600':''})),...userItems].map((o,i)=>({...o,id:i}));
 
 // ---- aplicar tema
 function apply(){
