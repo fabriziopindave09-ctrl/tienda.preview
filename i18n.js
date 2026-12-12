@@ -86,10 +86,13 @@ Pantalones|Pants
 Calzado|Shoes
 Accesorios|Accessories
 Nuevo|New
+Logo de ejemplo|Sample logo
+Descargar logo SVG|Download SVG logo
+Sin logo|No logo
 Política de privacidad|Privacy policy
 Al enviar aceptás la|By sending you accept the
 Medios de pago: transferencia bancaria, Mercado Pago (también con QR) y cripto por Binance o Lemon Cash.|Payment methods: bank transfer, Mercado Pago (also by QR) and crypto through Binance or Lemon Cash.
-Tiendas virtuales · Preview v10 · © 2026 @rebelkidfbrii · Todos los derechos reservados ·|Tiendas virtuales · Preview v10 · © 2026 @rebelkidfbrii · All rights reserved ·
+Tiendas virtuales · Preview v11 · © 2026 @rebelkidfbrii · Todos los derechos reservados ·|Tiendas virtuales · Preview v11 · © 2026 @rebelkidfbrii · All rights reserved ·
 Minimal|Minimal
 Brutalista|Brutalist
 Lujo|Luxury

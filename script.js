@@ -7,17 +7,17 @@ const RATE=1500;
 const fmt=n=>window.LANG==='en'?'US$'+Math.round(n/RATE):'$'+n.toLocaleString('es-AR');
 const cl=(v,mx,d)=>Number.isInteger(v)&&v>=0&&v<=mx?v:d;
 const BASE={c:0,t:0,b:0,l:0,y:0,a:5,q:3,g:1,f:1},BX={bg:'#f5f5f2',card:'#ffffff',tx:'#111111',st:'#111111'};
-const DEF=()=>({p:0,c:PRESETS[0].c,t:PRESETS[0].t,b:PRESETS[0].b,y:PRESETS[0].y||0,a:PRESETS[0].a||0,l:0,q:0,g:0,f:0,fi:0,gr:0,x:{},pbc:'',m:'dark',n:'',...BASE,x:{...BX}});
+const DEF=()=>({p:0,c:PRESETS[0].c,t:PRESETS[0].t,b:PRESETS[0].b,y:PRESETS[0].y||0,a:PRESETS[0].a||0,l:0,q:0,g:0,f:0,fi:0,gr:0,lg:0,x:{},pbc:'',m:'dark',n:'',...BASE,x:{...BX}});
 let S=DEF(),cart=[],cat='todas',cur=null,userItems=[];
 
 // ---- estado (localStorage + link compartible ?tienda=1&p=..)
-const K=['p','c','t','b','l','y','a','q','g','f','fi','gr'];
+const K=['p','c','t','b','l','y','a','q','g','f','fi','gr','lg'];
 const xs=()=>{const s=['bg','card','tx','st'].map(k=>(S.x[k]||'').replace('#','')).join('.');return s==='...'?'':s};
 function load(){
   const u=new URLSearchParams(location.search);
   if(u.has('tienda')){K.forEach(k=>{if(u.has(k))S[k]=+u.get(k)});if(u.has('x')){const p=u.get('x').split('.'),n=['bg','card','tx','st'];S.x={};n.forEach((k,i)=>{if(/^[0-9a-f]{6}$/i.test(p[i]||''))S.x[k]='#'+p[i]})}if(u.has('m'))S.m=u.get('m');if(u.has('n'))S.n=u.get('n').slice(0,22)}
   else try{Object.assign(S,JSON.parse(localStorage.getItem('tp-state-v7')||'{}'))}catch(e){}
-  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,5,0);S.fi=cl(S.fi,FILTS.length-1,0);S.gr=cl(S.gr,2,0);S.y=cl(S.y,STYS.length-1,0);S.a=cl(S.a,ANIMS.length-1,0);S.q=cl(S.q,BOXES.length-1,0);S.g=cl(S.g,6,0);S.f=cl(S.f,PBGS.length-1,0);if(!S.x||typeof S.x!=='object')S.x={};
+  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,5,0);S.fi=cl(S.fi,FILTS.length-1,0);S.gr=cl(S.gr,2,0);S.lg=cl(S.lg,LOGOS.length-1,0);S.y=cl(S.y,STYS.length-1,0);S.a=cl(S.a,ANIMS.length-1,0);S.q=cl(S.q,BOXES.length-1,0);S.g=cl(S.g,6,0);S.f=cl(S.f,PBGS.length-1,0);if(!S.x||typeof S.x!=='object')S.x={};
   if(S.m!=='light')S.m='dark';
 }
 const save=()=>{if(!PUB)try{localStorage.setItem('tp-state-v7',JSON.stringify(S))}catch(e){}};
@@ -70,7 +70,8 @@ function apply(){
   r.style.setProperty('--fi',FILTS[S.fi][1]||'brightness(1)');r.dataset.gr=S.gr;
   $$('#filts button').forEach((b,i)=>b.classList.toggle('on',i===S.fi));
   $$('#grains button').forEach((b,i)=>b.classList.toggle('on',i===S.gr));
-  extras();renderQR();save();
+  extras();if(S.lg)$('#stName').insertAdjacentHTML('afterbegin',logoSvg(S.lg));
+  $$('#logos button').forEach((b,i)=>b.classList.toggle('on',i===S.lg));$('#lgDl').hidden=!S.lg;renderQR();save();
 }
 function colors(){
   const r=document.documentElement,x=S.x||{},set=(k,v)=>v?r.style.setProperty(k,v):r.style.removeProperty(k);
@@ -144,6 +145,7 @@ function build(){
   $('#anims').innerHTML=ANIMS.map((n,i)=>`<button data-a="${i}">${n}</button>`).join('');
   $('#filts').innerHTML=FILTS.map((f,i)=>`<button data-fi="${i}">${f[0]}</button>`).join('');
   $('#grains').innerHTML=GRAINS.map((n,i)=>`<button data-gr="${i}">${n}</button>`).join('');
+  $('#logos').innerHTML=LOGOS.map((l,i)=>`<button data-lg="${i}" title="${l[0]}" aria-label="${l[0]}">${i?logoSvg(i):l[0]}</button>`).join('');
   $('#lays').innerHTML=LAYS.map((l,i)=>`<button data-l="${i}">${l}</button>`).join('');
 }
 document.addEventListener('click',e=>{
@@ -153,6 +155,8 @@ document.addEventListener('click',e=>{
   else if(d.t!==undefined){S.t=+d.t;apply()}
   else if(d.b!==undefined){S.b=+d.b;apply()}
   else if(d.l!==undefined&&t.closest('#lays')){S.l=+d.l;apply()}
+  else if(d.lg!==undefined){S.lg=+d.lg;apply()}
+  else if(t.id==='lgDl')dl('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(logoSvg(S.lg,getComputedStyle($('#store')).color)),'logo-'+LOGOS[S.lg][0].toLowerCase()+'.svg');
   else if(d.fi!==undefined){S.fi=+d.fi;apply()}
   else if(d.gr!==undefined){S.gr=+d.gr;apply()}
   else if(t.id==='langBtn'){window.LANG=window.LANG==='en'?'es':'en';try{localStorage.setItem('tp-lang',LANG)}catch(e){}renderCart();renderAll();if(!$('#detail').hidden)showDetail(cur.id);i18n()}

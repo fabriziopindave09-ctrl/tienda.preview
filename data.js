@@ -83,3 +83,15 @@ const PRESETS=[
 ];
 const FILTS=[['Original',''],['Sepia','sepia(.55)'],['Blanco y negro','grayscale(1) contrast(1.1)'],['Vívido','saturate(1.6) contrast(1.08)'],['Cálido','sepia(.2) saturate(1.3) hue-rotate(-8deg)'],['Frío','saturate(.9) hue-rotate(14deg) brightness(1.05)'],['Desteñido','contrast(.85) brightness(1.12) saturate(.7)']];
 const GRAINS=['Sin grano','Suave','Fuerte'];
+// logos de ejemplo (dibujos propios, toman el color del texto)
+const W='fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const LOGOS=[['Sin logo',''],
+['Percha',`<path ${W} d="M20 14a4 4 0 1 1 4 4v4L5 34h38L24 22"/>`],
+['Rayo',`<path fill="currentColor" d="M28 3 9 27h12l-3 18 21-27H26z"/>`],
+['Corona',`<path ${W} d="M7 36 5 13l11 10 8-15 8 15 11-10-2 23zM8 42h32"/>`],
+['Sello',`<circle ${W} cx="24" cy="24" r="20"/><circle ${W} cx="24" cy="24" r="13" stroke-dasharray="2 6"/><path fill="currentColor" d="m24 16 2.5 5.5 6 .7-4.5 4 1.3 6-5.300-3-5.300 3 1.300-6-4.500-4 6-.7z"/>`],
+['Flor',`<g ${W}><circle cx="24" cy="12" r="8"/><circle cx="36" cy="24" r="8"/><circle cx="24" cy="36" r="8"/><circle cx="12" cy="24" r="8"/></g>`],
+['Montaña',`<path ${W} d="M3 39 18 13l8 14 6-8 13 20z"/><circle fill="currentColor" cx="36" cy="10" r="4"/>`],
+['Onda',`<path ${W} d="M5 18q9.500-10 19 0t19 0M5 31q9.500-10 19 0t19 0"/>`],
+['Diamante',`<path ${W} d="M13 9h22l9 12-20 22L4 21zM4 21h40M16 21l8 22 8-22-8-12z"/>`]];
+const logoSvg=(i,c)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${c?512:32}" height="${c?512:32}" aria-hidden="true"${c?` color="${c}"`:''}>${LOGOS[i][1]}</svg>`;
