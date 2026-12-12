@@ -1,6 +1,6 @@
 /*! © 2026 Fabrizio Pindave (@rebelkidfbrii). Todos los derechos reservados. */
 /* Datos de la preview: rubros de ejemplo, colores, tipografías y fondos.
-   Las prendas sin foto se dibujan en SVG. Las fotos de Urbana, Boutique y Deportiva son links a Wikimedia Commons ('wc:Nombre del archivo'); si un link falla, se muestra el dibujo SVG. */
+   Las prendas sin foto se dibujan en SVG. Las fotos de Urbana, Boutique y Deportiva son links a Pexels ('px:ID de la foto'); si un link falla, se muestra el dibujo SVG. */
 const THEMES=[
  {id:'rojo',n:'Rojo',hex:'#e11d48'},{id:'naranja',n:'Naranja',hex:'#ea6a12'},{id:'miel',n:'Miel',hex:'#d89a1f'},
  {id:'lima',n:'Lima',hex:'#84b81c'},{id:'verde',n:'Verde',hex:'#16a05a'},{id:'turquesa',n:'Turquesa',hex:'#0d9aa8'},
@@ -76,11 +76,11 @@ const PRESETS=[
    ["Remera Cirílico", "remeras", "tee", "#e8e6e0", 37000, "", "russian"],
    ["Pantalón Track Rasta", "pantalones", "pants", "#1f3a30", 54000, "", "weedidas"]]},
  {id:'urbana',n:'Urbana',brand:'NOCTURNO',tag:'Drop 04 · Edición limitada',hero:'Ropa con ruido.',c:0,t:1,b:4,
-  items:[['Remera Oversize Hielo','remeras','tee','#1b1b1d',25000,'Nuevo','wc:T-shirt-black.jpg'],['Remera Estampa Blanca','remeras','tee','#ececec',25000,'','wc:Ironed black T-shirt (002).JPG'],['Buzo Canguro Negro','buzos','hoodie','#26262a',58000,'Top','wc:Parachute hoodie.jpg'],['Buzo Cenizo','buzos','hoodie','#6b6f78',58000],['Gorra Trucker','accesorios','cap','#e11d48',16000,'','wc:Truckerhat.jpg'],['Jogger Cargo','pantalones','pants','#3a3d33',49000,'','wc:Cargo pants 002.jpg']]},
+  items:[['Remera Oversize Hielo','remeras','tee','#1b1b1d',25000,'Nuevo','px:8532638'],['Remera Estampa Blanca','remeras','tee','#ececec',25000,'','px:34156906'],['Buzo Canguro Negro','buzos','hoodie','#26262a',58000,'Top','px:9714441'],['Buzo Cenizo','buzos','hoodie','#6b6f78',58000,'','px:6342786'],['Gorra Trucker','accesorios','cap','#e11d48',16000,'','px:18545451'],['Jogger Cargo','pantalones','pants','#3a3d33',49000,'','px:39457708']]},
  {id:'boutique',n:'Boutique',brand:'Maison Ela',tag:'Colección Primavera',hero:'Vestite lento, brillá rápido.',c:9,t:3,b:6,
-  items:[['Vestido Lino Arena','vestidos','dress','#d9c3a5',64000,'Nuevo','wc:Summer dress (5634765615).jpg'],['Vestido Midi Rosa','vestidos','dress','#e08aa8',68000,'','wc:Dress (AM 1965.78.762-22).jpg'],['Blusa Satén','tops','tee','#f1e4d4',38000,'','wc:Blouse (AM 2015.51.5-6).jpg'],['Top Ribb Negro','tops','tee','#1d1d20',26000],['Blazer Crudo','abrigos','jacket','#cdbfa8',89000,'Top','wc:Jacket (AM 15166-12).jpg'],['Pantalón Palazzo','pantalones','pants','#8c6b54',52000,'','wc:Trousers.jpg']]},
+  items:[['Vestido Lino Arena','vestidos','dress','#d9c3a5',64000,'Nuevo','px:35538618'],['Vestido Midi Rosa','vestidos','dress','#e08aa8',68000,'','px:19895977'],['Blusa Satén','tops','tee','#f1e4d4',38000,'','px:23440287'],['Top Ribb Negro','tops','tee','#1d1d20',26000,'','px:6044268'],['Blazer Crudo','abrigos','jacket','#cdbfa8',89000,'Top','px:7671167'],['Pantalón Palazzo','pantalones','pants','#8c6b54',52000,'','px:20094389']]},
  {id:'deporte',n:'Deportiva',brand:'ARENA ACTIVE',tag:'Entrená a tu ritmo',hero:'Hecha para moverte.',c:5,t:4,b:5,
-  items:[['Remera Dry-Fit','remeras','tee','#0d9aa8',27000,'Nuevo'],['Buzo Training','buzos','hoodie','#1f2a44',55000,'',"wc:Black Nike Brazil CBF Men's Soccer Hoodie.JPG"],['Campera Rompeviento','abrigos','jacket','#2b8fd9',79000,'Top','wc:Columbia Sportswear Jacket.jpg'],['Calza Running','pantalones','pants','#15151a',42000,'','wc:Leggings clothing back view.png'],['Short Pro','pantalones','pants','#4f46e5',31000,'','wc:Sports shorts.jpg'],['Gorra Runner','accesorios','cap','#e5e7eb',15000,'','wc:Baseball cap.jpg']]}
+  items:[['Remera Dry-Fit','remeras','tee','#0d9aa8',27000,'Nuevo','px:4004222'],['Buzo Training','buzos','hoodie','#1f2a44',55000,'','px:9594667'],['Campera Rompeviento','abrigos','jacket','#2b8fd9',79000,'Top','px:16341730'],['Calza Running','pantalones','pants','#15151a',42000,'','px:15615455'],['Short Pro','pantalones','pants','#4f46e5',31000],['Gorra Runner','accesorios','cap','#e5e7eb',15000,'','px:38655380']]}
 ];
 const FILTS=[['Original',''],['Sepia','sepia(.55)'],['Blanco y negro','grayscale(1) contrast(1.1)'],['Vívido','saturate(1.6) contrast(1.08)'],['Cálido','sepia(.2) saturate(1.3) hue-rotate(-8deg)'],['Frío','saturate(.9) hue-rotate(14deg) brightness(1.05)'],['Desteñido','contrast(.85) brightness(1.12) saturate(.7)']];
 const GRAINS=['Sin grano','Suave','Fuerte'];

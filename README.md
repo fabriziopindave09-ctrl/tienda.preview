@@ -29,4 +29,4 @@ La política de privacidad y recolección de datos está en el pie del sitio.
 **English:** © 2026 Fabrizio Pindave. All rights reserved. No copying, modification, redistribution or resale without prior written permission.
 
 ## Fotos de ejemplo (Urbana, Boutique, Deportiva)
-Estos rubros usan fotos de prendas enlazadas desde [Wikimedia Commons](https://commons.wikimedia.org) (archivos de uso libre; cada uno con su licencia y autoría en su página de archivo). Se cargan por link, no están incluidas en el repositorio. En `data.js` se indican como `wc:Nombre del archivo.jpg`; si un link falla se muestra el dibujo de la prenda. Si el archivo es CC BY / CC BY-SA, hay que acreditar al autor al usarlo en una tienda real.
+Estos rubros usan fotos de prendas enlazadas desde [Pexels](https://www.pexels.com) (licencia Pexels: uso libre, sin atribución obligatoria). Se cargan por link y no están en el repositorio. En `data.js` se indican como `px:ID` (el número de la página de la foto). Si un link falla se muestra el dibujo de la prenda.

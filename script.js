@@ -44,7 +44,7 @@ function garment(type,col,big){
 }
 const pic=(i,big)=>(i.url||i.img)?`<img src="${i.url||'img/'+i.img+'.webp'}" alt="${i.n}" referrerpolicy="no-referrer" data-id="${i.id}" data-big="${big?1:''}" draggable="false" loading="lazy">`:garment(i.type,i.col,big);
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName==='IMG'&&m.dataset.id!==undefined){const i=items()[+m.dataset.id];m.outerHTML=garment(i.type,i.col,!!m.dataset.big)}},true);
-const items=()=>[...PRESETS[S.p].items.map(a=>({n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5],img:/^wc:/.test(a[6]||'')?'':a[6],url:/^wc:/.test(a[6]||'')?'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(a[6].slice(3))+'?width=600':''})),...userItems].map((o,i)=>({...o,id:i}));
+const items=()=>[...PRESETS[S.p].items.map(a=>({n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5],img:/^px:/.test(a[6]||'')?'':a[6],url:/^px:/.test(a[6]||'')?'https://images.pexels.com/photos/'+a[6].slice(3)+'/pexels-photo-'+a[6].slice(3)+'.jpeg?auto=compress&cs=tinysrgb&w=600':''})),...userItems].map((o,i)=>({...o,id:i}));
 
 // ---- aplicar tema
 function apply(){
