@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&family=Monoton&family=Old+Standard+TT:ital,wght@0,700;1,700&family=Permanent+Marker&family=Rubik+Glitch&family=Rye&family=Special+Elite&family=UnifrakturCook:wght@700&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Caveat:wght@600;700&family=Fraunces:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;800&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -32,7 +32,7 @@
 
 <main class="wrap">
   <section class="intro">
-    <div><p class="eyebrow">Preview · v4</p>
+    <div><p class="eyebrow">Preview · v5</p>
     <h1>Tu ropa, en una tienda que <span class="ul">se vende sola</span>.</h1>
     <p class="lead">Catálogo con talles, carrito y pedido directo a tu WhatsApp. Sin comisiones y sin app. Cambiá todo en el panel y mirá cómo queda en el celular.</p></div>
     <aside class="note"><b>Cómo se usa</b><p>1. Elegí un rubro.<br>2. Poné el nombre de tu marca.<br>3. Jugá con color, letra y fondo.<br>4. Descargá el QR y pegalo en tu local.</p></aside>
@@ -45,10 +45,16 @@
       <div class="grp"><span class="lb">Estética</span><div class="seg" id="stys"></div></div>
       <div class="grp"><span class="lb">Nombre de tu marca</span><input id="inName" maxlength="22" placeholder="Nombre de tu marca"></div>
       <div class="grp"><span class="lb">Color</span><div class="sw" id="colors"></div></div>
+      <div class="grp"><span class="lb">Paletas combinadas</span><div class="chips" id="pals"></div></div>
+      <div class="grp"><span class="lb">Colores a medida</span><div class="cks"><label>Acento<input type="color" data-ck="st" value="#e11d48"></label><label>Fondo<input type="color" data-ck="bg" value="#0e0d0c"></label><label>Tarjetas<input type="color" data-ck="card" value="#1a1817"></label><label>Texto<input type="color" data-ck="tx" value="#f2eee8"></label></div><span class="lb sp">Color del texto</span><div class="sw" id="txs"></div><button class="btn sm sp" id="rstC"><i class="fas fa-rotate-left"></i> Restablecer colores</button></div>
       <div class="grp"><span class="lb">Tipografía</span><div class="chips" id="fonts"></div></div>
       <div class="grp"><span class="lb">Animación del título</span><div class="chips" id="anims"></div></div>
       <div class="grp"><span class="lb">Fondo</span><div class="chips" id="bgs"></div></div>
-      <div class="grp"><span class="lb">Tarjetas</span><div class="seg" id="lays"></div></div>
+      <div class="grp"><span class="lb">Caja de la tarjeta</span><div class="chips" id="boxes"></div></div>
+      <div class="grp"><span class="lb">Etiqueta de precio</span><div class="chips" id="ptags"></div></div>
+      <div class="grp"><span class="lb">Fondo de la prenda</span><div class="chips" id="pbgs"></div><label class="rg">Color <input type="color" id="pbcIn" value="#e11d48"></label></div>
+      <div class="grp"><span class="lb">Probá con tu prenda</span><label class="btn sm up"><i class="fas fa-shirt"></i> Subir foto<input type="file" id="pFile" accept="image/*" class="sr"></label><p class="hint">Ideal: <b>1000 × 1000 px</b>, prenda centrada sobre fondo liso (blanco o gris claro). Le saco el fondo en tu navegador; no se sube a ningún lado.</p></div>
+      <div class="grp"><span class="lb">Diseño de tarjetas</span><div class="seg" id="lays"></div></div>
       <div class="grp" id="imgGrp" hidden><span class="lb">Imagen de fondo</span><label class="btn sm up"><i class="fas fa-image"></i> Subir imagen<input type="file" id="bgFile" accept="image/*" class="sr"></label><label class="rg">Velo <input type="range" id="bgVeil" min="0" max="80" value="35"></label><p class="hint">Recomendado: <b>1080 × 1920 px</b> (vertical 9:16), JPG o WebP de hasta ~300 KB. Mínimo 800 × 1200. Se procesa en tu navegador, no se sube a ningún lado.</p><p class="hint" id="bgInfo"></p></div>
       <div class="grp"><span class="lb">QR de tu tienda</span><div class="qrbox"><div id="qrsvg"></div><div><input id="qrUrl" placeholder="Dirección publicada"><p class="hint" id="qrInfo"></p><div class="seg"><button class="btn sm" id="qrPng">PNG</button><button class="btn sm" id="qrSvgB">SVG</button></div></div></div></div>
       <button class="btn sm" id="shareBtn"><i class="fas fa-link"></i> Copiar link de la tienda</button>
@@ -105,11 +111,11 @@
     </form>
   </section>
 </main>
-<footer class="pf">Tiendas virtuales · Preview v4 · Hecho en Bahía Blanca</footer>
+<footer class="pf">Tiendas virtuales · Preview v5 · Hecho en Bahía Blanca</footer>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script src="qr.js"></script>
-<script src="fx.js?v=4"></script>
-<script src="script.js?v=4"></script>
+<script src="fx.js?v=5"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

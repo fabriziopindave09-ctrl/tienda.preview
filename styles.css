@@ -159,3 +159,35 @@ h1{font-size:clamp(2.6rem,6.4vw,5rem);margin-bottom:16px;text-wrap:balance}
 [data-sty=archivo] .ph::after{content:'N° ' counter(n,decimal-leading-zero);position:absolute;right:8px;bottom:5px;font:.6rem var(--mono);color:var(--mut)}
 [data-sty=archivo] .mq{border-block:3px double var(--bg);background:var(--tx)}[data-sty=archivo] .eyebrow{transform:none}
 [data-sty=archivo] :is(.seg button,.chips button,.cats button,.sz button,.sw button){border-radius:0}[data-sty=archivo] .sw button{border-radius:50%}
+
+/* ======== v5 · colores a medida */
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cks label,.rg{font:700 .7rem var(--mono);display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}
+input[type=color]{width:42px;height:30px;padding:0;border:2px solid var(--bd);background:none;cursor:pointer}.sp{margin-top:12px}.sw+.btn{margin-top:10px}
+#pals button{font-size:.78rem;font-weight:700}
+
+/* ======== v5 · cajas de la tarjeta */
+[data-box="1"] .card{border:1px solid var(--line);box-shadow:none}[data-box="1"] .ph{border-bottom:1px solid var(--line)}
+[data-box="2"] .card{border:0;border-bottom:1px solid var(--line);background:transparent;box-shadow:none}[data-box="2"] .ph{border:0}
+[data-box="3"] .card{background:color-mix(in srgb,var(--card) 50%,transparent);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--tx) 22%,transparent);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden}[data-box="3"] .ph{border:0}
+[data-box="4"] .card{border:0;border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.2);overflow:hidden}[data-box="4"] .ph{border:0}
+[data-box="5"] .card{padding:10px;border:1px solid var(--bd);box-shadow:none;background:var(--card)}[data-box="5"] .ph{border:1px solid var(--bd)}
+[data-box="6"] .card{background:color-mix(in srgb,var(--bg) 70%,#000);border:1.5px solid var(--st);box-shadow:0 0 14px color-mix(in srgb,var(--st) 55%,transparent),inset 0 0 12px color-mix(in srgb,var(--st) 18%,transparent)}[data-box="6"] .ph{border-bottom:1px solid var(--st)}[data-box="6"] .card:hover{box-shadow:0 0 26px var(--st),inset 0 0 16px color-mix(in srgb,var(--st) 30%,transparent)}
+[data-box="7"] .card{border:2px dashed var(--bd);box-shadow:none;border-radius:6px;-webkit-mask:radial-gradient(circle 8px at 0 64%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 64%,#0000 96%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 64%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 64%,#0000 96%,#000) right/51% 100% no-repeat}[data-box="7"] .ph{border-bottom:2px dashed var(--bd)}
+:is([data-box="1"],[data-box="2"],[data-box="5"],[data-box="7"]) .card:hover{box-shadow:none;transform:translateY(-3px)}:is([data-box="3"],[data-box="4"]) .card:hover{transform:translateY(-4px)}
+
+/* ======== v5 · etiquetas de precio */
+[data-pt="1"] .ci b{background:var(--st);color:var(--on);clip-path:none;padding:2px 12px;border-radius:99px}
+[data-pt="2"] .ci b{background:none;color:var(--st);clip-path:none;padding:1px 8px;border:2px solid var(--st);transform:rotate(-3deg);letter-spacing:.04em;border-bottom-style:double}
+[data-pt="3"] .ci b{background:none;color:var(--tx);clip-path:none;padding:0;border-bottom:2px dotted var(--tx)}
+[data-pt="4"] .ci b{position:absolute;top:8px;right:8px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--st);color:var(--on);clip-path:none;padding:0;transform:rotate(8deg);font-size:.6rem;z-index:2;border:2px solid var(--bd)}
+[data-pt="5"] .card{overflow:hidden}[data-pt="5"] .ci b{position:absolute;top:16px;right:-32px;width:116px;text-align:center;transform:rotate(40deg);background:var(--st);color:var(--on);clip-path:none;padding:2px 0;font-size:.62rem;z-index:2}
+[data-pt="6"] .ci b{background:none;color:var(--st);clip-path:none;padding:0;font:700 1.2rem var(--hf);letter-spacing:var(--hls)}
+
+/* ======== v5 · fondo de la prenda (tarjetas y detalle) */
+[data-pb="1"] :is(.ph,.dph){background:transparent}
+[data-pb="2"] :is(.ph,.dph){background:var(--pbc,color-mix(in srgb,var(--st) 16%,var(--card)))}
+[data-pb="3"] :is(.ph,.dph){background:linear-gradient(160deg,color-mix(in srgb,var(--pbc,var(--st)) 80%,#fff),color-mix(in srgb,var(--pbc,var(--st)) 50%,#000))}
+[data-pb="4"] :is(.ph,.dph){background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.9),color-mix(in srgb,var(--pbc,#999) 70%,transparent) 72%),var(--card)}
+[data-pb="5"] :is(.ph,.dph){background:radial-gradient(circle at 50% 50%,var(--pbc,var(--st)) 0 46%,transparent 47%),var(--card)}
+[data-pb="6"] :is(.ph,.dph){background:var(--nz),color-mix(in srgb,#d8c9a3 45%,var(--card))}
+[data-pb="7"] :is(.ph,.dph){background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/16px 16px,var(--card)}

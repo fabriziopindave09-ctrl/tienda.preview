@@ -32,12 +32,17 @@ const FONTS=[
 const BGS=[{n:'Liso',k:'none'},{n:'Cuadrícula',k:'grid'},{n:'Puntos',k:'dots'},{n:'Diagonales',k:'stripes'},{n:'Concreto',k:'concrete'},{n:'Logo repetido',k:'pat'},{n:'Aurora',k:'aurora'},{n:'Foco',k:'foco'},{n:'Hilos',k:'rain'},{n:'Trazos',k:'draw'},{n:'Papel viejo',k:'paper'},{n:'Semitono',k:'halftone'},{n:'VHS',k:'vhs'},{n:'Película',k:'film'},{n:'Damasco',k:'damask'},{n:'Estrellas',k:'stars'},{n:'Olas',k:'waves'},{n:'Tu imagen',k:'img'}];
 const STYS=['Fanzine','Archivo vintage'];
 const ANIMS=['Quieta','Máquina','Neón','Glitch','Tinta','Ola'];
+const BOXES=['Clásica','Plana','Sin caja','Vidrio','Suave','Galería','Neón','Ticket'];
+const PTAGS=['Flecha','Píldora','Sello','Punteado','Círculo','Cinta','Grande'];
+const PBGS=['Rayas','Sin fondo','Color liso','Degradé','Foco','Círculo','Papel','Cuadrícula'];
+const PALS=[{n:'Crema y tinta',st:'#b4532a',bg:'#e9dfc9',card:'#f3ecdb',tx:'#2a2117'},{n:'Noche roja',st:'#e11d48',bg:'#0e0d0c',card:'#1a1817',tx:'#f2eee8'},{n:'Bosque',st:'#d9c37a',bg:'#13241b',card:'#1b3226',tx:'#eef2e6'},{n:'Marino y hueso',st:'#e8d9b0',bg:'#0f1b33',card:'#16264a',tx:'#f4efe2'},{n:'Rosa y negro',st:'#ff5fa2',bg:'#121012',card:'#1d181c',tx:'#ffe9f2'},{n:'Mostaza',st:'#15120f',bg:'#e3b53b',card:'#f0c95a',tx:'#15120f'},{n:'Blanco y negro',st:'#111111',bg:'#f5f5f2',card:'#ffffff',tx:'#111111'},{n:'Hielo',st:'#2b8fd9',bg:'#e6eef5',card:'#f6fafd',tx:'#0e2236'}];
+const TXC=['#15120f','#f2eee8','#2a2117','#eadfc8','#e11d48','#1d4ed8','#16a05a','#ffffff'];
 const LAYS=['Clásica','Mosaico','Lista','Polaroid'];
 const SIZES=['XS','S','M','L','XL'];
 const SZ={calzado:['38','39','40','41','42','43'],accesorios:['Único']};
 const DESC={remeras:'Algodón de buen gramaje · Stock por talle.',buzos:'Abrigada y de calce amplio · Stock por talle.',pantalones:'Calce amplio · Consultá largo por WhatsApp.',calzado:'Cuero y suela firme · Elegí tu número.',accesorios:'Pieza única · Se entrega en bolsa de tela.',vestidos:'Tela fluida · Stock por talle.',tops:'Tela suave · Stock por talle.',abrigos:'Liviano y versátil · Stock por talle.'};
 const PRESETS=[
- {id:'archivo',n:'Streetwear',brand:'ARCHIVO',tag:'Piezas de archivo · stock limitado',hero:'Piezas que no vuelven.',c:0,t:14,b:13,y:1,a:0,hero_i:11,
+ {id:'archivo',n:'Streetwear',brand:'ARCHIVO',tag:'Piezas de archivo · stock limitado',hero:'Piezas que no vuelven.',c:0,t:14,b:13,y:1,a:0,q:5,f:6,hero_i:11,
   items:[["Anillo Bola 8", "accesorios", "cap", "#c9c9c9", 32000, "", "8ring"],
    ["Pantalón Track Gris", "pantalones", "pants", "#aeb2b0", 54000, "", "adidaswh"],
    ["Anillo Anarquía", "accesorios", "cap", "#c9c9c9", 34000, "", "anarcring"],
