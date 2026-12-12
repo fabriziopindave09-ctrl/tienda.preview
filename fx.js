@@ -1,3 +1,4 @@
+/*! © 2026 Fabrizio Pindave (@rebelkidfbrii). Todos los derechos reservados. */
 /* Fondos animados de la tienda (misma idea que fx.js del menú): Hilos = canvas, Trazos = SVG con stroke-dashoffset.
    Se pausan con la pestaña oculta y respetan prefers-reduced-motion. */
 const FX=(function(){

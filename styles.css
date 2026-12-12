@@ -1,3 +1,4 @@
+/*! © 2026 Fabrizio Pindave (@rebelkidfbrii). Todos los derechos reservados. */
 /* Tiendas virtuales · v2. Estética de fanzine/serigrafía: papel con grano, bordes firmes, sombras duras, etiquetas y stickers. */
 :root{--st:#e11d48;--on:#fff;--hf:'Bebas Neue',sans-serif;--bf:'DM Sans',sans-serif;--mono:'Space Mono',monospace;--hls:0;--hs:normal;--r:4px;--ez:cubic-bezier(.2,.9,.25,1.1)}
 :root[data-mode=dark]{--bg:color-mix(in srgb,var(--st) 4%,#0e0d0c);--card:color-mix(in srgb,var(--st) 6%,#191715);--tx:#f2eee8;--mut:#a29b93;--line:rgba(255,255,255,.14);--bd:rgba(242,238,232,.9);color-scheme:dark}
@@ -248,3 +249,4 @@ input[type=color]{width:42px;height:30px;padding:0;border:2px solid var(--bd);ba
 html:not([lang=en]) .legal .en,html[lang=en] .legal .es{display:none}
 .lk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .logo svg{vertical-align:middle;margin-right:8px}#logos button{display:grid;place-items:center;min-width:46px;min-height:46px}
+.was{display:flex;gap:10px;align-items:center;font:700 1.1rem var(--mono)}.was s{color:var(--mut)}.was b{background:var(--st);color:var(--on);padding:2px 9px;font-size:.8rem}

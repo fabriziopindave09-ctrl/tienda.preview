@@ -1,3 +1,4 @@
+/*! © 2026 Fabrizio Pindave (@rebelkidfbrii). Todos los derechos reservados. */
 /* Datos de la preview: rubros de ejemplo, colores, tipografías y fondos.
    Las prendas se dibujan en SVG (sin fotos externas), así nunca se ven imágenes rotas. */
 const THEMES=[

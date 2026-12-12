@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&family=Monoton&family=Old+Standard+TT:ital,wght@0,700;1,700&family=Permanent+Marker&family=Rubik+Glitch&family=Rye&family=Special+Elite&family=UnifrakturCook:wght@700&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Caveat:wght@600;700&family=Fraunces:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;800&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&family=Lobster&family=Righteous&family=Bungee&family=Pacifico&family=Orbitron:wght@700&family=Italiana&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -33,7 +33,7 @@
 
 <main class="wrap">
   <section class="intro">
-    <div><p class="eyebrow">Preview · v11</p>
+    <div><p class="eyebrow">Preview · v13</p>
     <h1>Tu ropa, en una tienda que <span class="ul">se vende sola</span>.</h1>
     <p class="lead">Catálogo con talles, carrito y pedido directo a tu WhatsApp. Sin comisiones y sin app. Cambiá todo en el panel y mirá cómo queda en el celular.</p></div>
     <aside class="note"><b>Cómo se usa</b><p>1. Elegí un rubro.<br>2. Poné el nombre de tu marca.<br>3. Jugá con color, letra y fondo.<br>4. Descargá el QR y pegalo en tu local.</p></aside>
@@ -93,7 +93,7 @@
 
   <section class="plans rv">
     <article><h3>Básica</h3><p class="pr"><span data-ars="42000">$42.000</span><small data-cur> ARS / mes</small></p><ul><li>Catálogo hasta 30 prendas</li><li>Carrito y pedido por WhatsApp</li><li>Colores y tipografía de tu marca</li></ul></article>
-    <article class="hot"><span class="tagp">Más elegida</span><h3>Completa</h3><p class="pr"><span data-ars="80000">$80.000</span><small data-cur> ARS / mes</small></p><ul><li>Catálogo ilimitado</li><li>Fondos animados y diseños de tarjetas</li><li>Formulario de pedido a medida (Web3Forms)</li><li>Actualización mensual de prendas</li></ul></article>
+    <article class="hot"><span class="tagp">Más elegida</span><h3>Completa</h3><p class="was"><s data-ars="100000">$100.000</s> <b>20% OFF</b></p><p class="pr"><span data-ars="80000">$80.000</span><small data-cur> ARS / mes</small></p><ul><li>Catálogo ilimitado</li><li>Fondos animados y diseños de tarjetas</li><li>Formulario de pedido a medida (Web3Forms)</li><li>Actualización mensual de prendas</li></ul></article>
   </section>
 
   <p class="rv"><i class="fas fa-credit-card"></i> <span>Medios de pago: transferencia bancaria, Mercado Pago (también con QR) y cripto por Binance o Lemon Cash.</span></p><br>
@@ -109,6 +109,9 @@
       <label>Nombre de tu marca<input name="marca" required></label>
       <label>WhatsApp o email<input name="contacto" required></label>
       <label>Plan<select name="plan"><option value="Básica">Básica</option><option value="Completa">Completa</option></select></label>
+      <label>Cupón de descuento<input name="cupon" id="cup" autocomplete="off" maxlength="20"></label>
+      <input type="hidden" name="precio" id="cupP">
+      <p class="full rmsg" id="cupM" role="status"></p>
       <label class="full">¿Qué vendés?<textarea name="mensaje" rows="3" placeholder="Remeras, buzos, ropa de mujer..."></textarea></label>
       <p class="full"><span>Al enviar aceptás la</span> <button class="lk" data-priv="1">Política de privacidad</button>.</p>
       <button class="btn pri" id="reqBtn" type="submit"><span>Enviar pedido</span></button>
@@ -117,14 +120,14 @@
     </form>
   </section>
 </main>
-<footer class="pf">Tiendas virtuales · Preview v11 · © 2026 @rebelkidfbrii · Todos los derechos reservados · <button class="lk" data-priv="1">Política de privacidad</button></footer>
+<footer class="pf">Tiendas virtuales · Preview v13 · © 2026 @rebelkidfbrii · Todos los derechos reservados · <button class="lk" data-priv="1">Política de privacidad</button></footer>
 <dialog class="legal" id="priv"><button class="btn sm" data-priv="0" aria-label="Cerrar / Close">✕</button><h3><span class="es">Política de privacidad y recolección de datos</span><span class="en">Privacy policy and data collection</span></h3><div class="es"><h4>Responsable</h4><p>Fabrizio Pindave (@rebelkidfbrii), Bahía Blanca, Buenos Aires, Argentina. Contacto: <b>fabriziopindave09@gmail.com</b>. Última actualización: 12 de diciembre de 2026.</p><h4>Qué datos recolecto y para qué</h4><p>El formulario pide tu nombre, el nombre de tu marca, tu WhatsApp o email, el plan y tu mensaje. Los uso solo para responderte, armar tu tienda y coordinar el pedido.</p><h4>Qué queda en tu navegador</h4><p>La personalización y el idioma se guardan en tu dispositivo. Las fotos que subís a la preview se procesan ahí y no se envían. El nombre de marca y el diseño viajan solo si compartís el link o el QR.</p><h4>Con quién se comparten</h4><p>No vendo tus datos. Para contar visitas uso GoatCounter, sin cookies y respetando la opción «No rastrear». Intervienen GoatCounter, Web3Forms (formulario), GitHub Pages (alojamiento, puede registrar tu IP), Google Fonts y cdnjs (tipografías e íconos, reciben tu IP), WhatsApp y los medios de pago que elijas. Cada uno tiene su propia política.</p><h4>Medios de pago</h4><p>Transferencia bancaria, Mercado Pago (también con QR) y cripto por Binance o Lemon Cash. No almaceno datos de tarjetas, cuentas ni billeteras.</p><h4>Conservación</h4><p>Las consultas, hasta resolverlas. Los datos de tu pedido, mientras dure el servicio. Podés pedir que los borre antes.</p><h4>Tus derechos</h4><p>Podés pedir ver, corregir o eliminar tus datos escribiendo a <b>fabriziopindave09@gmail.com</b>. El acceso es gratuito a intervalos no inferiores a seis meses, salvo interés legítimo (art. 14, inc. 3, Ley 25.326). La Agencia de Acceso a la Información Pública, órgano de control de esa ley, atiende denuncias y reclamos.</p><h4>Menores de edad</h4><p>Para contratar siendo menor de edad necesito la autorización de tu madre, padre o tutor.</p><h4>Derechos de autor</h4><p>© 2026 Fabrizio Pindave, alias @rebelkidfbrii. Todos los derechos reservados sobre el diseño y el código del sitio. Las marcas y productos que se muestran como ejemplo pertenecen a sus titulares.</p></div><div class="en"><h4>Who is responsible</h4><p>Fabrizio Pindave (@rebelkidfbrii), Bahía Blanca, Buenos Aires, Argentina. Contact: <b>fabriziopindave09@gmail.com</b>. Last updated: December 12, 2026.</p><h4>What data I collect and why</h4><p>The form asks for your name, brand name, WhatsApp or email, plan and message. I use them only to reply, build your store and arrange your order.</p><h4>What stays in your browser</h4><p>Your customization and language are saved on your device. Photos you upload to the preview are processed there and never sent. Brand name and design travel only if you share the link or QR.</p><h4>Who it is shared with</h4><p>I do not sell your data. I count visits with GoatCounter, without cookies and respecting Do Not Track. GoatCounter, Web3Forms (form), GitHub Pages (hosting, may log your IP), Google Fonts and cdnjs (type and icons, receive your IP), WhatsApp and your chosen payment service take part. Each has its own policy.</p><h4>Payment methods</h4><p>Bank transfer, Mercado Pago (also by QR) and crypto through Binance or Lemon Cash. I do not store card, account or wallet data.</p><h4>Retention</h4><p>Enquiries, until resolved. Order data, while the service lasts. You can ask me to delete it sooner.</p><h4>Your rights</h4><p>You can ask to see, correct or delete your data at <b>fabriziopindave09@gmail.com</b>. Access is free at intervals of at least six months unless a legitimate interest is shown (art. 14, para. 3, Law 25,326). The Agency for Access to Public Information, which oversees that law, handles complaints.</p><h4>Minors</h4><p>If you are a minor I need authorization from a parent or guardian before you hire the service.</p><h4>Copyright</h4><p>© 2026 Fabrizio Pindave, alias @rebelkidfbrii. All rights reserved over the site design and code. Brands and products shown as examples belong to their owners.</p></div></dialog>
 
 
-<script src="data.js?v=11"></script>
+<script src="data.js?v=13"></script>
 <script src="qr.js"></script>
-<script src="fx.js?v=11"></script>
-<script src="script.js?v=11"></script>
-<script src="i18n.js?v=11"></script>
+<script src="fx.js?v=13"></script>
+<script src="script.js?v=13"></script>
+<script src="i18n.js?v=13"></script>
 </body>
 </html>

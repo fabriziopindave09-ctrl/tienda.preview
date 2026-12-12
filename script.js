@@ -1,3 +1,4 @@
+/*! © 2026 Fabrizio Pindave (@rebelkidfbrii). Todos los derechos reservados. */
 /* Preview de tienda virtual · estado, tienda, carrito y pedido. JS puro, sin build. */
 (function(){
 'use strict';
@@ -235,3 +236,19 @@ load();build();$('#inName').value=S.n;syncCk();renderCart();renderAll();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-priv]');if(b){const d=document.getElementById('priv');+b.dataset.priv?d.showModal():d.close()}});
 // estadísticas sin cookies (GoatCounter); solo la ruta, sin marca ni diseño
 if(location.protocol==='https:'&&navigator.doNotTrack!=='1')new Image().src='https://rebelkidfbrii.goatcounter.com/count?'+new URLSearchParams({p:location.pathname+(/[?&]tienda(=|&|$)/.test(location.search)?'?tienda':''),t:document.title,rnd:Date.now()});
+// cupón sobre el plan elegido
+(function(){
+const C={KIEROMITIENDA:.05},PL={'Básica':42000,'Completa':80000},$=id=>document.getElementById(id);
+const form=$('reqForm'),inp=$('cup'),wa=$('waBtn'),base=wa.href;
+function upd(){
+  const en=window.LANG==='en',code=inp.value.trim().toUpperCase(),off=C[code]||0,plan=form.plan.value,ars=Math.round(PL[plan]*(1-off));
+  const price=en?'US$'+Math.round(ars/1500):'$'+ars.toLocaleString('es-AR');
+  $('cupP').value=plan+': $'+ars.toLocaleString('es-AR')+' ARS/mes'+(off?' (cupón '+code+')':'');
+  $('cupM').className='full rmsg'+(code?(off?' ok':' ko'):'');
+  $('cupM').textContent=!code?'':off?(en?'5% extra off applied: ':'5% extra aplicado: ')+price+(en?' / month':' / mes'):(en?'That coupon is not valid.':'Ese cupón no es válido.');
+  wa.href=off?base+encodeURIComponent(' Plan '+plan+', cupón '+code+'.'):base;
+}
+form.addEventListener('input',upd);form.addEventListener('change',upd);form.addEventListener('reset',()=>setTimeout(upd));
+document.getElementById('langBtn').addEventListener('click',()=>setTimeout(upd));
+form.addEventListener('submit',upd,true);upd();
+})();
