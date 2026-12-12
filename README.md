@@ -1,4 +1,4 @@
-# Tiendas virtuales · Preview (v13)
+# Tiendas virtuales · Preview (v15)
 
 Sitio estático (HTML, CSS y JavaScript puros, sin build) que muestra cómo se vería una **tienda de ropa online**: catálogo con talles, carrito y pedido por WhatsApp. Misma base que `menus.preview` y `portafolio.preview`.
 

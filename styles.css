@@ -250,3 +250,11 @@ html:not([lang=en]) .legal .en,html[lang=en] .legal .es{display:none}
 .lk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .logo svg{vertical-align:middle;margin-right:8px}#logos button{display:grid;place-items:center;min-width:46px;min-height:46px}
 .was{display:flex;gap:10px;align-items:center;font:700 1.1rem var(--mono)}.was s{color:var(--mut)}.was b{background:var(--st);color:var(--on);padding:2px 9px;font-size:.8rem}
+/* v15: arreglo del panel en celular (las columnas ya no se estiran con el contenido) */
+.panel{grid-template-columns:minmax(0,1fr)}.panel,.panel>*,.phone,.stage>*{min-width:0}.cks input{flex:none}
+@media(max-width:960px){.stage,.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+.wrap{overflow-x:clip}.panel{padding:16px}.sw{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#fonts,#bgs,#boxes,#pbgs,#anims{max-height:132px;overflow:auto}
+.top{gap:6px;padding:8px 10px}.top .brand{font-size:.9rem;min-width:0;margin-right:auto}.top .btn{padding:8px 9px;font-size:.68rem;white-space:nowrap}
+}
