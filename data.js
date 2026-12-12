@@ -24,7 +24,33 @@ const FONTS=[
 const BGS=[{n:'Liso',k:'none'},{n:'Cuadrícula',k:'grid'},{n:'Puntos',k:'dots'},{n:'Diagonales',k:'stripes'},{n:'Concreto',k:'concrete'},{n:'Logo repetido',k:'pat'},{n:'Aurora',k:'aurora'},{n:'Foco',k:'foco'},{n:'Hilos',k:'rain'},{n:'Trazos',k:'draw'},{n:'Tu imagen',k:'img'}];
 const LAYS=['Clásica','Mosaico','Lista','Polaroid'];
 const SIZES=['XS','S','M','L','XL'];
+const SZ={calzado:['38','39','40','41','42','43'],accesorios:['Único']};
+const DESC={remeras:'Algodón de buen gramaje · Stock por talle.',buzos:'Abrigada y de calce amplio · Stock por talle.',pantalones:'Calce amplio · Consultá largo por WhatsApp.',calzado:'Cuero y suela firme · Elegí tu número.',accesorios:'Pieza única · Se entrega en bolsa de tela.',vestidos:'Tela fluida · Stock por talle.',tops:'Tela suave · Stock por talle.',abrigos:'Liviano y versátil · Stock por talle.'};
 const PRESETS=[
+ {id:'archivo',n:'Streetwear',brand:'ARCHIVO',tag:'Piezas de archivo · stock limitado',hero:'Piezas que no vuelven.',c:0,t:6,b:4,hero_i:11,
+  items:[["Anillo Bola 8", "accesorios", "cap", "#c9c9c9", 32000, "", "8ring"],
+   ["Pantalón Track Gris", "pantalones", "pants", "#aeb2b0", 54000, "", "adidaswh"],
+   ["Anillo Anarquía", "accesorios", "cap", "#c9c9c9", 34000, "", "anarcring"],
+   ["Remera Caligrafía", "remeras", "tee", "#e8e6e0", 36000, "", "arabic"],
+   ["Remera Mono Tartán", "remeras", "tee", "#1b1b1d", 42000, "Top", "bape"],
+   ["Cinto Strass Cruz", "accesorios", "cap", "#1b1b1d", 46000, "", "christalbelt"],
+   ["Cinto Tachas Cruz", "accesorios", "cap", "#1b1b1d", 44000, "", "chromebelt"],
+   ["Pulsera Eslabones", "accesorios", "cap", "#c9c9c9", 38000, "", "chromehbra"],
+   ["Collar Cadena Cruz", "accesorios", "cap", "#c9c9c9", 41000, "Nuevo", "chromehchain"],
+   ["Jean Wide Lavado", "pantalones", "pants", "#56688a", 62000, "Top", "classicjean"],
+   ["Cinto Pirámides", "accesorios", "cap", "#1b1b1d", 29000, "", "dcbelt"],
+   ["Campera Camo Capucha", "buzos", "hoodie", "#55603f", 78000, "Nuevo", "jakmilitary"],
+   ["Anillo Numérico", "accesorios", "cap", "#9a9a9a", 31000, "", "margielaring"],
+   ["Zapatilla Alta Cuero", "calzado", "cap", "#1b1b1d", 98000, "", "margielashoe"],
+   ["Pantalón Cargo Camo", "pantalones", "pants", "#55603f", 56000, "", "military"],
+   ["Remera Corazón", "remeras", "tee", "#f1f1f1", 33000, "Nuevo", "playcomm"],
+   ["Polo Chicago", "remeras", "tee", "#1d2440", 48000, "", "polo-chicago"],
+   ["Polo New York", "remeras", "tee", "#1b1b1d", 48000, "", "polo-ny"],
+   ["Polo París", "remeras", "tee", "#3a62b8", 48000, "", "polo-paris"],
+   ["Buzo Camo Bosque", "buzos", "hoodie", "#9a9a90", 82000, "Top", "realtree"],
+   ["Botas Altas Cuero", "calzado", "cap", "#1b1b1d", 120000, "", "rickowensshoe"],
+   ["Remera Cirílico", "remeras", "tee", "#e8e6e0", 37000, "", "russian"],
+   ["Pantalón Track Rasta", "pantalones", "pants", "#1f3a30", 54000, "", "weedidas"]]},
  {id:'urbana',n:'Urbana',brand:'NOCTURNO',tag:'Drop 04 · Edición limitada',hero:'Ropa con ruido.',c:0,t:1,b:4,
   items:[['Remera Oversize Hielo','remeras','tee','#1b1b1d',25000,'Nuevo'],['Remera Estampa Blanca','remeras','tee','#ececec',25000],['Buzo Canguro Negro','buzos','hoodie','#26262a',58000,'Top'],['Buzo Cenizo','buzos','hoodie','#6b6f78',58000],['Gorra Trucker','accesorios','cap','#e11d48',16000],['Jogger Cargo','pantalones','pants','#3a3d33',49000]]},
  {id:'boutique',n:'Boutique',brand:'Maison Ela',tag:'Colección Primavera',hero:'Vestite lento, brillá rápido.',c:9,t:3,b:6,

@@ -38,7 +38,9 @@ function garment(type,col,big){
   if(type!=='cap')x+=`<path d="M30 30v6M70 30v6" stroke="${dk}" stroke-dasharray="2 2" fill="none"/>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true" class="${big?'gb':''}">${x}</svg>`;
 }
-const items=()=>PRESETS[S.p].items.map((a,i)=>({id:i,n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5]}));
+const pic=(i,big)=>i.img?`<img src="img/${i.img}.webp" alt="${i.n}" data-id="${i.id}" data-big="${big?1:''}" draggable="false" loading="lazy">`:garment(i.type,i.col,big);
+document.addEventListener('error',e=>{const m=e.target;if(m.tagName==='IMG'&&m.dataset.id!==undefined){const i=items()[+m.dataset.id];m.outerHTML=garment(i.type,i.col,!!m.dataset.big)}},true);
+const items=()=>PRESETS[S.p].items.map((a,i)=>({id:i,n:a[0],cat:a[1],type:a[2],col:a[3],pr:a[4],tag:a[5],img:a[6]}));
 
 // ---- aplicar tema
 function apply(){
@@ -64,7 +66,7 @@ function extras(){
   const pat=`<svg xmlns='http://www.w3.org/2000/svg' width='190' height='96'><text x='12' y='56' font-family='Arial Black,Impact,sans-serif' font-size='22' font-weight='900' fill='${THEMES[S.c].hex}' fill-opacity='.16' transform='rotate(-12 95 48)'>${nm.replace(/[<>&'"]/g,'')}</text></svg>`;
   st.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(pat)}")`);
   $('#imgGrp').hidden=k!=='img';
-  const i=items()[0];$('#hg').innerHTML=garment(i.type,i.col,1);
+  const i=items()[p.hero_i||0];$('#hg').innerHTML=pic(i,1);
   FX.set(k,st,THEMES[S.c].hex);
 }
 let QD=null;
@@ -84,7 +86,7 @@ function renderCats(){
   $('#cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-cat="${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('');
 }
 function renderGrid(){
-  $('#grid').innerHTML=items().filter(i=>cat==='todas'||i.cat===cat).map((i,k)=>`<article class="card" style="--i:${k}" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.n}"><div class="ph">${garment(i.type,i.col)}${i.tag?`<span class="bd">${i.tag}</span>`:''}</div><div class="ci"><h4>${i.n}</h4><b>${fmt(i.pr)}</b></div></article>`).join('');
+  $('#grid').innerHTML=items().filter(i=>cat==='todas'||i.cat===cat).map((i,k)=>`<article class="card" style="--i:${k}" data-id="${i.id}" tabindex="0" role="button" aria-label="${i.n}"><div class="ph">${pic(i)}${i.tag?`<span class="bd">${i.tag}</span>`:''}</div><div class="ci"><h4>${i.n}</h4><b>${fmt(i.pr)}</b></div></article>`).join('');
 }
 function renderAll(){renderCats();renderGrid();apply()}
 
@@ -92,14 +94,14 @@ function renderAll(){renderCats();renderGrid();apply()}
 const open=id=>{const s=$(id);s.hidden=false;requestAnimationFrame(()=>s.classList.add('in'))};
 const close=id=>{const s=$(id);s.classList.remove('in');setTimeout(()=>s.hidden=true,220)};
 function showDetail(id){
-  const i=items()[id];cur={id,size:null};
-  $('#detail').innerHTML=`<button class="x" data-close="#detail" aria-label="Cerrar"><i class="fas fa-xmark"></i></button><div class="dph">${garment(i.type,i.col,1)}</div><div class="db"><h3>${i.n}</h3><b class="pp">${fmt(i.pr)}</b><p class="mut">Algodón premium · Hecha a pedido en Bahía Blanca.</p><span class="lb">Talle</span><div class="sz">${SIZES.map(s=>`<button data-sz="${s}">${s}</button>`).join('')}</div><button class="btn pri full" id="addBtn">Agregar al carrito</button></div>`;
+  const i=items()[id],zs=SZ[i.cat]||SIZES;cur={id,size:zs.length===1?zs[0]:null};
+  $('#detail').innerHTML=`<button class="x" data-close="#detail" aria-label="Cerrar"><i class="fas fa-xmark"></i></button><div class="dph" title="Tocá para hacer zoom">${pic(i,1)}</div><div class="db"><h3>${i.n}</h3><b class="pp">${fmt(i.pr)}</b><p class="mut">${DESC[i.cat]||''}</p><span class="lb">${zs.length===1?'Medida':(i.cat==='calzado'?'Número':'Talle')}</span><div class="sz">${zs.map(s=>`<button data-sz="${s}" class="${s===cur.size?'on':''}">${s}</button>`).join('')}</div><button class="btn pri full" id="addBtn">Agregar al carrito</button></div>`;
   open('#detail');
 }
 const total=()=>cart.reduce((a,c)=>a+c.pr*c.q,0);
 function renderCart(){
   const n=cart.reduce((a,c)=>a+c.q,0),b=$('#cartN');b.hidden=!n;b.textContent=n;
-  const L=cart.length?cart.map((c,k)=>`<div class="li"><div class="lt">${garment(c.type,c.col)}</div><div><h4>${c.n}</h4><small>Talle ${c.size} · ${fmt(c.pr)}</small></div><div class="qt"><button data-q="${k}" data-d="-1">−</button><span>${c.q}</span><button data-q="${k}" data-d="1">+</button></div></div>`).join(''):'<p class="empty"><i class="fas fa-bag-shopping"></i>Tu carrito está vacío</p>';
+  const L=cart.length?cart.map((c,k)=>`<div class="li"><div class="lt">${pic(c)}</div><div><h4>${c.n}</h4><small>${c.size==='Único'?'Medida única':'Talle '+c.size} · ${fmt(c.pr)}</small></div><div class="qt"><button data-q="${k}" data-d="-1">−</button><span>${c.q}</span><button data-q="${k}" data-d="1">+</button></div></div>`).join(''):'<p class="empty"><i class="fas fa-bag-shopping"></i>Tu carrito está vacío</p>';
   $('#cart').innerHTML=`<button class="x" data-close="#cart" aria-label="Cerrar"><i class="fas fa-xmark"></i></button><h3 class="ct">Tu carrito</h3><div class="ll">${L}</div>${cart.length?`<div class="cf"><p><span>Total</span><b>${fmt(total())}</b></p><p class="mut"><span>Seña 50% para reservar</span><span>${fmt(Math.round(total()/2))}</span></p><button class="btn pri full" id="buyBtn"><i class="fab fa-whatsapp"></i> Pedir por WhatsApp</button></div>`:''}`;
 }
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('in');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('in'),1800)}
@@ -130,7 +132,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='cartBtn'){renderCart();open('#cart')}
   else if(d.q!==undefined){const c=cart[+d.q];c.q+=+d.d;if(c.q<1)cart.splice(+d.q,1);renderCart()}
   else if(t.id==='buyBtn'){
-    const m='Hola! Quiero hacer este pedido en '+(S.n||PRESETS[S.p].brand)+':\n'+cart.map(c=>`• ${c.n} (talle ${c.size}) x${c.q} — ${fmt(c.pr*c.q)}`).join('\n')+`\nTotal: ${fmt(total())}`;
+    const m='Hola! Quiero hacer este pedido en '+(S.n||PRESETS[S.p].brand)+':\n'+cart.map(c=>`• ${c.n} (${c.size==='Único'?'medida única':'talle '+c.size}) x${c.q} — ${fmt(c.pr*c.q)}`).join('\n')+`\nTotal: ${fmt(total())}`;
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener')}
   else if(t.id==='qrPng'&&QD){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1000;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,1000,1000);dl(c.toDataURL('image/png'),'qr-tienda.png')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(QD)}
   else if(t.id==='qrSvgB'&&QD)dl('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(QD),'qr-tienda.svg');
@@ -144,6 +146,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('card'))e.target.click();if(e.key==='Escape'){close('#detail');close('#cart')}});
 $('#inName').addEventListener('input',e=>{S.n=e.target.value;apply()});
 $('#qrUrl').addEventListener('input',renderQR);
+document.addEventListener('click',e=>{const d=e.target.closest('.dph');if(d)d.classList.toggle('zm')});
+document.addEventListener('pointermove',e=>{const d=e.target.closest&&e.target.closest('.dph');if(d){const r=d.getBoundingClientRect();d.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');d.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')}});
 $('#bgVeil').addEventListener('input',e=>st.style.setProperty('--veil',e.target.value/100));
 $('#bgFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
   im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,1400/Math.max(w,h)),c=document.createElement('canvas');c.width=w*s;c.height=h*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
