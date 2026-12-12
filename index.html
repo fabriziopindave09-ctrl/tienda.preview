@@ -19,9 +19,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d48'/%3E%3Cpath d='M22 12 8 22l7 9 6-4v27h22V27l6 4 7-9-14-10q-10 8-20 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Caveat:wght@600;700&family=Fraunces:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;800&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&family=Monoton&family=Old+Standard+TT:ital,wght@0,700;1,700&family=Permanent+Marker&family=Rubik+Glitch&family=Rye&family=Special+Elite&family=UnifrakturCook:wght@700&family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Caveat:wght@600;700&family=Fraunces:ital,wght@0,600;1,600&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;800&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -32,7 +32,7 @@
 
 <main class="wrap">
   <section class="intro">
-    <div><p class="eyebrow">Preview · v3</p>
+    <div><p class="eyebrow">Preview · v4</p>
     <h1>Tu ropa, en una tienda que <span class="ul">se vende sola</span>.</h1>
     <p class="lead">Catálogo con talles, carrito y pedido directo a tu WhatsApp. Sin comisiones y sin app. Cambiá todo en el panel y mirá cómo queda en el celular.</p></div>
     <aside class="note"><b>Cómo se usa</b><p>1. Elegí un rubro.<br>2. Poné el nombre de tu marca.<br>3. Jugá con color, letra y fondo.<br>4. Descargá el QR y pegalo en tu local.</p></aside>
@@ -42,9 +42,11 @@
     <aside class="panel" id="panel">
       <h2>Personalizá</h2>
       <div class="grp"><span class="lb">Rubro de ejemplo</span><div class="seg" id="presets"></div></div>
+      <div class="grp"><span class="lb">Estética</span><div class="seg" id="stys"></div></div>
       <div class="grp"><span class="lb">Nombre de tu marca</span><input id="inName" maxlength="22" placeholder="Nombre de tu marca"></div>
       <div class="grp"><span class="lb">Color</span><div class="sw" id="colors"></div></div>
       <div class="grp"><span class="lb">Tipografía</span><div class="chips" id="fonts"></div></div>
+      <div class="grp"><span class="lb">Animación del título</span><div class="chips" id="anims"></div></div>
       <div class="grp"><span class="lb">Fondo</span><div class="chips" id="bgs"></div></div>
       <div class="grp"><span class="lb">Tarjetas</span><div class="seg" id="lays"></div></div>
       <div class="grp" id="imgGrp" hidden><span class="lb">Imagen de fondo</span><label class="btn sm up"><i class="fas fa-image"></i> Subir imagen<input type="file" id="bgFile" accept="image/*" class="sr"></label><label class="rg">Velo <input type="range" id="bgVeil" min="0" max="80" value="35"></label><p class="hint">Recomendado: <b>1080 × 1920 px</b> (vertical 9:16), JPG o WebP de hasta ~300 KB. Mínimo 800 × 1200. Se procesa en tu navegador, no se sube a ningún lado.</p><p class="hint" id="bgInfo"></p></div>
@@ -103,11 +105,11 @@
     </form>
   </section>
 </main>
-<footer class="pf">Tiendas virtuales · Preview v3 · Hecho en Bahía Blanca</footer>
+<footer class="pf">Tiendas virtuales · Preview v4 · Hecho en Bahía Blanca</footer>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script src="qr.js"></script>
-<script src="fx.js?v=3"></script>
-<script src="script.js?v=3"></script>
+<script src="fx.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

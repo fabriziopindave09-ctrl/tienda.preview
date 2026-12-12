@@ -119,3 +119,43 @@ h1{font-size:clamp(2.6rem,6.4vw,5rem);margin-bottom:16px;text-wrap:balance}
 .pub .top,.pub .intro,.pub .panel,.pub .feats,.pub .plans,.pub .req,.pub .pf{display:none}.pub .wrap{padding:0;max-width:none}.pub .stage{display:block;padding:0}
 .pub .phone{width:100%;border:0;border-radius:0;box-shadow:none;position:static;background:none}.pub .phone::before{display:none}.pub .screen{height:100vh;height:100dvh;border-radius:0}.pub .mq{margin-top:0}.pub .sheet{padding-top:16px}.pub .x{top:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ======== v4 · fondos nuevos */
+:root{--nz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='z'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23z)'/%3E%3C/svg%3E")}
+.fxl{overflow:hidden}
+[data-bg=paper] .fxl{background:radial-gradient(60% 40% at 18% 8%,rgba(150,100,40,.3),transparent),radial-gradient(50% 35% at 88% 52%,rgba(120,80,30,.24),transparent),radial-gradient(60% 40% at 30% 96%,rgba(140,90,40,.28),transparent),var(--nz),color-mix(in srgb,#d8c9a3 30%,var(--bg))}
+[data-bg=halftone] .fxl{background:radial-gradient(circle,color-mix(in srgb,var(--st) 60%,transparent) 28%,transparent 31%) 0 0/13px 13px;-webkit-mask-image:linear-gradient(#000,transparent 88%);mask-image:linear-gradient(#000,transparent 88%);animation:ht 6s linear infinite}@keyframes ht{to{background-position:13px 13px}}
+[data-bg=vhs] .fxl{background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(255,0,60,.07),transparent 30%,rgba(0,200,255,.07))}
+[data-bg=vhs] .fxl::after{content:'';position:absolute;left:0;right:0;height:110px;background:linear-gradient(transparent,rgba(255,255,255,.14),transparent);animation:vb 7s linear infinite}@keyframes vb{from{top:-120px}to{top:100%}}
+[data-bg=film] .fxl{background:var(--nz);opacity:.45;animation:fl .6s steps(5) infinite}@keyframes fl{20%{background-position:-40px 30px}40%{background-position:60px -50px}60%{background-position:-20px -70px}80%{background-position:80px 40px}}
+[data-bg=film] .fxl::before{content:'';position:absolute;top:0;bottom:0;left:30%;width:1px;background:rgba(255,255,255,.35);animation:sc 3.4s steps(8) infinite}@keyframes sc{25%{left:68%}50%{left:12%}75%{left:82%}}
+[data-bg=damask] .fxl{background:radial-gradient(circle,color-mix(in srgb,var(--st) 24%,transparent) 0 5px,transparent 6px) 0 0/40px 40px,radial-gradient(circle at 0 0,transparent 0 12px,color-mix(in srgb,var(--st) 16%,transparent) 13px 15px,transparent 16px) 0 0/40px 40px,radial-gradient(circle at 100% 100%,transparent 0 12px,color-mix(in srgb,var(--st) 16%,transparent) 13px 15px,transparent 16px) 0 0/40px 40px;animation:dm 20s linear infinite}@keyframes dm{to{background-position:40px 40px,40px 40px,40px 40px}}
+[data-bg=stars] .fxl{background:radial-gradient(1.6px 1.6px at 20px 30px,var(--st),transparent),radial-gradient(1px 1px at 80px 90px,var(--tx),transparent),radial-gradient(2px 2px at 140px 40px,var(--st),transparent),radial-gradient(1px 1px at 60px 150px,var(--tx),transparent),radial-gradient(1.4px 1.4px at 150px 130px,var(--st),transparent);background-size:180px 180px;animation:twk 3s ease-in-out infinite alternate}@keyframes twk{from{opacity:.25}to{opacity:1}}
+[data-bg=waves] .fxl{background:var(--wav) 0 0/120px 26px;animation:wx 5s linear infinite}@keyframes wx{to{background-position:120px 0}}
+
+/* ======== v4 · animación de títulos (.logo y titular del hero) */
+[data-ta="1"] :is(.logo,.hero h3){animation:tw 5.5s steps(26) infinite}@keyframes tw{0%{clip-path:inset(0 100% 0 0)}45%,80%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+[data-ta="2"] :is(.logo,.hero h3){text-shadow:0 0 5px var(--st),0 0 16px var(--st);animation:flk 3.4s linear infinite}@keyframes flk{0%,18%,22%,54%,58%,100%{opacity:1}20%,56%{opacity:.35;text-shadow:none}24%{opacity:.7}}
+[data-ta="3"] :is(.logo,.hero h3){animation:gl 1.2s steps(1) infinite}@keyframes gl{0%{text-shadow:2px 0 #0ff,-2px 0 #f0f}20%{text-shadow:-3px 0 #0ff,3px 0 #f0f;transform:translate(1px,-1px)}40%{text-shadow:2px 1px #0ff,-2px -1px #f0f;transform:skewX(-4deg)}60%{text-shadow:-2px 0 #0ff,2px 0 #f0f;transform:none}80%{text-shadow:3px -1px #0ff,-3px 1px #f0f;transform:translateX(-2px)}}
+[data-ta="4"] :is(.logo,.hero h3){animation:ink 5s ease-in-out infinite}@keyframes ink{0%{filter:blur(9px);opacity:0;letter-spacing:.14em}35%,80%{filter:blur(0);opacity:1;letter-spacing:inherit}100%{filter:blur(6px);opacity:0}}
+.ch{display:inline-block;animation:wv 1.7s ease-in-out infinite;animation-delay:calc(var(--k)*70ms)}@keyframes wv{50%{transform:translateY(-.16em)}}
+
+/* ======== v4 · estética "Archivo" (vintage): papel crema, doble filete, sepia, sellos y semitono */
+:root[data-sty=archivo]{--mono:'Special Elite',monospace}
+:root[data-sty=archivo][data-mode=light]{--bg:#e7dcc4;--card:#f1e8d3;--tx:#2a2117;--mut:#75664f;--bd:#2a2117;--line:rgba(42,33,23,.2)}
+:root[data-sty=archivo][data-mode=dark]{--bg:#17130e;--card:#211b14;--tx:#eadfc8;--mut:#a39378;--bd:#eadfc8;--line:rgba(234,223,200,.18)}
+[data-sty=archivo]{--r:0}[data-sty=archivo] body::after{opacity:.16}
+[data-sty=archivo] body::before{content:'';position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(70,40,10,.3))}
+[data-sty=archivo] :is(.btn,.cartbtn,.x,.bm,.note,.plans article,.li,.hero,.card,.panel,.dph,.phone){box-shadow:none;border-radius:0}
+[data-sty=archivo] :is(.panel,.hero,.card,.plans article,.dph,.note){box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--bd)}
+[data-sty=archivo] .phone{box-shadow:10px 12px 0 rgba(42,33,23,.35)}[data-sty=archivo] .card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--st)}
+[data-sty=archivo] .btn:hover{transform:none;background:var(--tx);color:var(--bg)}[data-sty=archivo] .btn.pri:hover{background:var(--st);color:var(--on);filter:brightness(1.1)}
+[data-sty=archivo] .stk{background:transparent;color:var(--st);border:3px double var(--st);transform:rotate(-14deg);animation:none;mix-blend-mode:multiply;border-radius:4px;width:78px;height:50px;top:-14px}
+[data-sty=archivo] .bd{background:transparent;color:var(--st);border:2px solid var(--st);transform:rotate(-6deg);left:6px}
+[data-sty=archivo] .ci b{background:none;color:var(--tx);clip-path:none;padding:0;border-bottom:2px dotted var(--tx)}
+[data-sty=archivo] .ph{background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--tx) 22%,transparent) 1px,transparent 1.4px) 0 0/7px 7px,var(--card)}
+[data-sty=archivo] :is(.ph img,.hg img,.dph img,.lt img){filter:sepia(.4) saturate(.85) contrast(.95) drop-shadow(3px 4px 0 rgba(42,33,23,.3))}
+[data-sty=archivo] .grid{counter-reset:n}[data-sty=archivo] .card{counter-increment:n}
+[data-sty=archivo] .ph::after{content:'N° ' counter(n,decimal-leading-zero);position:absolute;right:8px;bottom:5px;font:.6rem var(--mono);color:var(--mut)}
+[data-sty=archivo] .mq{border-block:3px double var(--bg);background:var(--tx)}[data-sty=archivo] .eyebrow{transform:none}
+[data-sty=archivo] :is(.seg button,.chips button,.cats button,.sz button,.sw button){border-radius:0}[data-sty=archivo] .sw button{border-radius:50%}

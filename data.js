@@ -19,15 +19,25 @@ const FONTS=[
  {n:'Ancha',h:"'Unbounded',sans-serif",b:"'DM Sans',sans-serif"},
  {n:'Revista',h:"'Fraunces',serif",b:"'DM Sans',sans-serif",i:1},
  {n:'Manuscrita',h:"'Caveat',cursive",b:"'DM Sans',sans-serif"},
- {n:'Etiqueta',h:"'Space Mono',monospace",b:"'Space Mono',monospace"}
+ {n:'Etiqueta',h:"'Space Mono',monospace",b:"'Space Mono',monospace"},
+ {n:'Máquina',h:"'Special Elite',monospace",b:"'DM Sans',sans-serif"},
+ {n:'Grabado',h:"'IM Fell English',serif",b:"'DM Sans',sans-serif",i:1},
+ {n:'Gótica',h:"'UnifrakturCook',serif",b:"'DM Sans',sans-serif"},
+ {n:'Marcador',h:"'Permanent Marker',cursive",b:"'DM Sans',sans-serif"},
+ {n:'Oeste',h:"'Rye',serif",b:"'DM Sans',sans-serif"},
+ {n:'Neón',h:"'Monoton',sans-serif",b:"'DM Sans',sans-serif"},
+ {n:'Glitch',h:"'Rubik Glitch',sans-serif",b:"'DM Sans',sans-serif"},
+ {n:'Diario',h:"'Old Standard TT',serif",b:"'DM Sans',sans-serif",i:1}
 ];
-const BGS=[{n:'Liso',k:'none'},{n:'Cuadrícula',k:'grid'},{n:'Puntos',k:'dots'},{n:'Diagonales',k:'stripes'},{n:'Concreto',k:'concrete'},{n:'Logo repetido',k:'pat'},{n:'Aurora',k:'aurora'},{n:'Foco',k:'foco'},{n:'Hilos',k:'rain'},{n:'Trazos',k:'draw'},{n:'Tu imagen',k:'img'}];
+const BGS=[{n:'Liso',k:'none'},{n:'Cuadrícula',k:'grid'},{n:'Puntos',k:'dots'},{n:'Diagonales',k:'stripes'},{n:'Concreto',k:'concrete'},{n:'Logo repetido',k:'pat'},{n:'Aurora',k:'aurora'},{n:'Foco',k:'foco'},{n:'Hilos',k:'rain'},{n:'Trazos',k:'draw'},{n:'Papel viejo',k:'paper'},{n:'Semitono',k:'halftone'},{n:'VHS',k:'vhs'},{n:'Película',k:'film'},{n:'Damasco',k:'damask'},{n:'Estrellas',k:'stars'},{n:'Olas',k:'waves'},{n:'Tu imagen',k:'img'}];
+const STYS=['Fanzine','Archivo vintage'];
+const ANIMS=['Quieta','Máquina','Neón','Glitch','Tinta','Ola'];
 const LAYS=['Clásica','Mosaico','Lista','Polaroid'];
 const SIZES=['XS','S','M','L','XL'];
 const SZ={calzado:['38','39','40','41','42','43'],accesorios:['Único']};
 const DESC={remeras:'Algodón de buen gramaje · Stock por talle.',buzos:'Abrigada y de calce amplio · Stock por talle.',pantalones:'Calce amplio · Consultá largo por WhatsApp.',calzado:'Cuero y suela firme · Elegí tu número.',accesorios:'Pieza única · Se entrega en bolsa de tela.',vestidos:'Tela fluida · Stock por talle.',tops:'Tela suave · Stock por talle.',abrigos:'Liviano y versátil · Stock por talle.'};
 const PRESETS=[
- {id:'archivo',n:'Streetwear',brand:'ARCHIVO',tag:'Piezas de archivo · stock limitado',hero:'Piezas que no vuelven.',c:0,t:6,b:4,hero_i:11,
+ {id:'archivo',n:'Streetwear',brand:'ARCHIVO',tag:'Piezas de archivo · stock limitado',hero:'Piezas que no vuelven.',c:0,t:14,b:13,y:1,a:0,hero_i:11,
   items:[["Anillo Bola 8", "accesorios", "cap", "#c9c9c9", 32000, "", "8ring"],
    ["Pantalón Track Gris", "pantalones", "pants", "#aeb2b0", 54000, "", "adidaswh"],
    ["Anillo Anarquía", "accesorios", "cap", "#c9c9c9", 34000, "", "anarcring"],

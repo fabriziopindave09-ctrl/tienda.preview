@@ -5,16 +5,16 @@ const WA='5492914499050',PUB=document.documentElement.classList.contains('pub');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>'$'+n.toLocaleString('es-AR');
 const cl=(v,mx,d)=>Number.isInteger(v)&&v>=0&&v<=mx?v:d;
-const DEF=()=>({p:0,c:PRESETS[0].c,t:PRESETS[0].t,b:PRESETS[0].b,l:0,m:'dark',n:''});
+const DEF=()=>({p:0,c:PRESETS[0].c,t:PRESETS[0].t,b:PRESETS[0].b,y:PRESETS[0].y||0,a:PRESETS[0].a||0,l:0,m:'dark',n:''});
 let S=DEF(),cart=[],cat='todas',cur=null;
 
 // ---- estado (localStorage + link compartible ?tienda=1&p=..)
-const K=['p','c','t','b','l'];
+const K=['p','c','t','b','l','y','a'];
 function load(){
   const u=new URLSearchParams(location.search);
   if(u.has('tienda')){K.forEach(k=>{if(u.has(k))S[k]=+u.get(k)});if(u.has('m'))S.m=u.get('m');if(u.has('n'))S.n=u.get('n').slice(0,22)}
   else try{Object.assign(S,JSON.parse(localStorage.getItem('tp-state')||'{}'))}catch(e){}
-  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,3,0);
+  S.p=cl(S.p,PRESETS.length-1,0);S.c=cl(S.c,THEMES.length-1,0);S.t=cl(S.t,FONTS.length-1,0);S.b=cl(S.b,BGS.length-1,0);S.l=cl(S.l,3,0);S.y=cl(S.y,1,0);S.a=cl(S.a,5,0);
   if(S.m!=='light')S.m='dark';
 }
 const save=()=>{if(!PUB)try{localStorage.setItem('tp-state',JSON.stringify(S))}catch(e){}};
@@ -49,7 +49,8 @@ function apply(){
   r.style.setProperty('--st',T.hex);r.style.setProperty('--on',lum(T.hex)>.38?'#111':'#fff');
   r.style.setProperty('--hf',F.h);r.style.setProperty('--bf',F.b);r.style.setProperty('--hls',F.ls||'0');
   r.style.setProperty('--hs',F.i?'italic':'normal');
-  const st=$('#store');st.dataset.bg=BGS[S.b].k;st.dataset.lay=S.l;
+  r.dataset.sty=S.y?'archivo':'fanzine';
+  const st=$('#store');st.dataset.ta=S.a;st.dataset.bg=BGS[S.b].k;st.dataset.lay=S.l;
   const p=PRESETS[S.p];
   $('#stName').textContent=S.n||p.brand;$('#stTag').textContent=p.tag;$('#stHero').textContent=p.hero;
   $('#inName').placeholder=p.brand;
@@ -57,6 +58,8 @@ function apply(){
   $$('#colors button').forEach((b,i)=>b.classList.toggle('on',i===S.c));
   $$('#fonts button').forEach((b,i)=>b.classList.toggle('on',i===S.t));
   $$('#bgs button').forEach((b,i)=>b.classList.toggle('on',i===S.b));
+  $$('#stys button').forEach((b,i)=>b.classList.toggle('on',i===S.y));
+  $$('#anims button').forEach((b,i)=>b.classList.toggle('on',i===S.a));
   $$('#lays button').forEach((b,i)=>b.classList.toggle('on',i===S.l));
   extras();renderQR();save();
 }
@@ -65,6 +68,9 @@ function extras(){
   $('#mq').innerHTML=Array(6).fill(`<span>${nm} ✦ ${p.tag} ✦ Envíos a todo el país ✦</span>`).join('');
   const pat=`<svg xmlns='http://www.w3.org/2000/svg' width='190' height='96'><text x='12' y='56' font-family='Arial Black,Impact,sans-serif' font-size='22' font-weight='900' fill='${THEMES[S.c].hex}' fill-opacity='.16' transform='rotate(-12 95 48)'>${nm.replace(/[<>&'"]/g,'')}</text></svg>`;
   st.style.setProperty('--pat',`url("data:image/svg+xml,${encodeURIComponent(pat)}")`);
+  st.style.setProperty('--wav',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='26'><path d='M0 13Q30 1 60 13T120 13' fill='none' stroke='${THEMES[S.c].hex}' stroke-opacity='.3' stroke-width='2'/></svg>`)}")`);
+  const wv=(el,t)=>{if(S.a===5)el.innerHTML=[...t].map((c,n)=>c===' '?' ':`<span class="ch" style="--k:${n}">${c.replace('<','&lt;')}</span>`).join('');else el.textContent=t};
+  wv($('#stName'),nm);wv($('#stHero'),p.hero);
   $('#imgGrp').hidden=k!=='img';
   const i=items()[p.hero_i||0];$('#hg').innerHTML=pic(i,1);
   FX.set(k,st,THEMES[S.c].hex);
@@ -112,15 +118,19 @@ function build(){
   $('#colors').innerHTML=THEMES.map((t,i)=>`<button data-c="${i}" style="--sw:${t.hex}" aria-label="${t.n}" title="${t.n}"></button>`).join('');
   $('#fonts').innerHTML=FONTS.map((f,i)=>`<button data-t="${i}" style="font-family:${f.h}">${f.n}</button>`).join('');
   $('#bgs').innerHTML=BGS.map((b,i)=>`<button data-b="${i}">${b.n}</button>`).join('');
+  $('#stys').innerHTML=STYS.map((n,i)=>`<button data-y="${i}">${n}</button>`).join('');
+  $('#anims').innerHTML=ANIMS.map((n,i)=>`<button data-a="${i}">${n}</button>`).join('');
   $('#lays').innerHTML=LAYS.map((l,i)=>`<button data-l="${i}">${l}</button>`).join('');
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,.card');if(!t)return;const d=t.dataset;
-  if(d.p!==undefined){S.p=+d.p;const p=PRESETS[S.p];S.c=p.c;S.t=p.t;S.b=p.b;S.n='';$('#inName').value='';cat='todas';cart=[];renderCart();renderAll()}
+  if(d.p!==undefined){S.p=+d.p;const p=PRESETS[S.p];S.c=p.c;S.t=p.t;S.b=p.b;S.y=p.y||0;S.a=p.a||0;S.n='';$('#inName').value='';cat='todas';cart=[];renderCart();renderAll()}
   else if(d.c!==undefined){S.c=+d.c;apply()}
   else if(d.t!==undefined){S.t=+d.t;apply()}
   else if(d.b!==undefined){S.b=+d.b;apply()}
   else if(d.l!==undefined){S.l=+d.l;apply()}
+  else if(d.y!==undefined){S.y=+d.y;apply()}
+  else if(d.a!==undefined){S.a=+d.a;apply()}
   else if(d.cat){cat=d.cat;renderCats();renderGrid()}
   else if(t.classList.contains('card'))showDetail(+d.id);
   else if(d.sz){cur.size=d.sz;$$('.sz button').forEach(b=>b.classList.toggle('on',b===t))}

@@ -1,4 +1,4 @@
-# Tiendas virtuales · Preview (v3)
+# Tiendas virtuales · Preview (v4)
 
 Sitio estático (HTML, CSS y JavaScript puros, sin build) que muestra cómo se vería una **tienda de ropa online**: catálogo con talles, carrito y pedido por WhatsApp. Misma base que `menus.preview` y `portafolio.preview`.
 
@@ -32,5 +32,6 @@ Sitio estático (HTML, CSS y JavaScript puros, sin build) que muestra cómo se v
 ## Versiones
 - **v0**: primera versión.
 - **v1**: URLs `og:*` apuntando a `/tienda.preview/`.
+- **v4**: estética **Archivo vintage** (papel crema, doble filete, sepia en las fotos, sellos, numeración N° 01), 7 fondos nuevos (Papel viejo, Semitono, VHS, Película, Damasco, Estrellas, Olas), 8 tipografías nuevas (Máquina, Grabado, Gótica, Marcador, Oeste, Neón, Glitch, Diario) y animaciones del título (máquina, neón, glitch, tinta, ola).
 - **v3**: rubro "Streetwear" con 23 prendas reales (carpeta `img/`, WebP transparente 800×800), zoom en el detalle, medidas por categoría (talle, número de calzado, medida única) y og-image nueva. Las prendas dibujadas quedan de respaldo.
 - **v2**: nueva estética (papel con grano, sombras duras, stickers), +5 fondos, +6 tipografías, +4 colores, fondo con imagen propia, QR, estampa con tu marca en cada prenda y animaciones.
